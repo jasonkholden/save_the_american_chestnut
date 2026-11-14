@@ -4,6 +4,7 @@ import { api, type Analysis } from '../api'
 import ChromosomeDotPlot, { type ChromRow, type PlotSeries } from '../components/ChromosomeDotPlot'
 import DataTable, { type Column } from '../components/DataTable'
 import StripPlot, { type StripGroup } from '../components/StripPlot'
+import TradeoffPlot, { type Band, type TradeoffPoint } from '../components/TradeoffPlot'
 import { ErrorMessage, Loading } from '../components/Status'
 import { useFetch } from '../useFetch'
 
@@ -115,7 +116,41 @@ function ClimateSnps({ a }: { a: Analysis }) {
   )
 }
 
+function ResistanceTradeoff({ a }: { a: Analysis }) {
+  const bands = a.tables.bands as unknown as Band[]
+  const points = a.tables.points as unknown as TradeoffPoint[]
+  return (
+    <>
+      <h2>Resistance falls as American ancestry rises, but not for every tree</h2>
+      <p>
+        Each dot is one hybrid tree. Resistance is the tree's genomic breeding value: 0 is the
+        average American chestnut and 100 the average Chinese chestnut. The lines follow the
+        median tree and the top 10% in each ancestry band. Hover a band for its numbers.
+      </p>
+      <TradeoffPlot points={points} bands={bands} />
+      <h2>By ancestry band</h2>
+      <DataTable rows={bands as unknown as Row[]} columns={[
+        { key: 'band', label: 'American ancestry', nowrap: true },
+        { key: 'trees', label: 'Trees', numeric: true, format: num(0) },
+        { key: 'median', label: 'Median', numeric: true, format: num(0) },
+        { key: 'p90', label: 'Top 10% at least', numeric: true, format: num(0) },
+        { key: 'max', label: 'Best', numeric: true, format: num(0) },
+        { key: 'share_halfway', label: 'Share scoring 50+', numeric: true, format: (v) => `${(Number(v) * 100).toFixed(1)}%` },
+      ]} />
+      <h2>By breeding generation</h2>
+      <DataTable rows={a.tables.generations} columns={[
+        { key: 'generation', label: 'Generation', nowrap: true },
+        { key: 'trees', label: 'Trees', numeric: true, format: num(0) },
+        { key: 'american', label: 'Median American ancestry', numeric: true, format: (v) => (v === null ? '—' : `${(Number(v) * 100).toFixed(0)}%`) },
+        { key: 'median', label: 'Median resistance', numeric: true, format: num(0) },
+        { key: 'p90', label: 'Top 10% at least', numeric: true, format: num(0) },
+      ]} />
+    </>
+  )
+}
+
 const VIEWS: Record<string, (props: { a: Analysis }) => React.ReactNode> = {
+  'resistance-tradeoff': ResistanceTradeoff,
   'genome-assemblies': GenomeAssemblies,
   'climate-snps': ClimateSnps,
 }

@@ -1,8 +1,9 @@
 import argparse
 
-from . import assemblies, climate_snps
+from . import assemblies, climate_snps, resistance_tradeoff
 
-ANALYSES = {"genome-assemblies": assemblies.run, "climate-snps": climate_snps.run}
+ANALYSES = {"genome-assemblies": assemblies.run, "climate-snps": climate_snps.run,
+            "resistance-tradeoff": resistance_tradeoff.run}
 
 
 def main() -> None:

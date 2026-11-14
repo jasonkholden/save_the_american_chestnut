@@ -250,3 +250,13 @@ main { padding: 0 var(--gutter) 64px; }
 }
 .prose th, .prose td { text-align: left; padding: 8px 16px 8px 0; border-bottom: 1px solid var(--lichen-deep); vertical-align: top; }
 .prose th { font-weight: 600; border-bottom-color: var(--spruce-soft); }
+
+.dotplot .pt { fill: var(--spruce-soft); fill-opacity: 0.22; }
+.swatch--pt { background: var(--spruce-soft); opacity: 0.45; border-radius: 50%; width: 8px; height: 8px; }
+.dotplot .line, .legend .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.line--s1 { stroke: var(--series-1); }
+.line--s2 { stroke: var(--series-2); }
+.dotplot .ref { stroke: var(--spruce-soft); stroke-width: 1; stroke-dasharray: 5 4; }
+.dotplot .ref-label { font: 12px var(--sans); fill: var(--spruce-soft); }
+.dotplot .hit--band { fill: var(--spruce); fill-opacity: 0.06; }
+.tooltip--top { top: 8px; right: 24px; transform: none; }

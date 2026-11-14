@@ -71,7 +71,7 @@ Find each candidate, confirm it, and record URL, license, size, and format in `d
 
 ## Phase 6 — Genomic analysis (start small, then grow)
 Revised order based on the Phase 5 findings (all pandas-first):
-- [ ] 1. **Phenotype × ancestry exploration**: canker and blight phenotypes for about 5,500 trees (Dryad, ~3 MB)
+- [x] 1. **Phenotype × ancestry exploration**: done as `resistance-tradeoff` (SIData28 breeding values vs ancestry): canker and blight phenotypes for about 5,500 trees (Dryad, ~3 MB)
 - [ ] 2. **QTL interval × gene model table**: QTL/GWAS intervals (Dryad SIData26) joined to Ellis gene annotations (NCBI)
 - [ ] 3. **Reproduce resistant vs susceptible differential expression** from the Dryad count matrices (pydeseq2)
 - [ ] 4. **Genomic prediction**: re-run GBLUP on the 93k-SNP × 5k-tree VCF (105 MB)
@@ -117,7 +117,8 @@ Original ideas (still valid, lower priority):
 ### 2026-11-13 (later): first analyses
 - `analysis/` package (pandas): cached fetchers (`data/raw/`), JSON results in `analysis/results/`,
   served at `/api/analyses`. Run with `make analyses`.
-- **Blocker: Dryad** (Westbrook 2026 data). Scripted downloads return 401/403 without an API token.
+- ~~**Blocker: Dryad**~~ Resolved: the owner downloaded the zip; `dryad.py` extracts it, rejecting unsafe paths, or uses DRYAD_TOKEN.
+- (was) Dryad (Westbrook 2026 data). Scripted downloads return 401/403 without an API token.
   Need the owner to choose: a Dryad API token, or a manual browser download into
   `data/raw/dryad_4xgxd25mj/`.
 - The analysis pipeline uses plain Python modules, not Snakemake. That's simpler at this scale;
