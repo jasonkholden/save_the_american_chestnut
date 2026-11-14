@@ -83,6 +83,10 @@ def assembly_row(a: Assembly, report: dict) -> dict:
 def build_assembly_table(reports: dict[str, dict]) -> pd.DataFrame:
     df = pd.DataFrame([assembly_row(a, reports[a.accession]) for a in ASSEMBLIES
                        if a.accession in reports])
+    # Columns that are entirely missing come back as object dtype; make every metric numeric.
+    numeric = ["size_mb", "gc_percent", "chromosomes", "scaffolds", "contigs", "contig_n50_mb",
+               "scaffold_n50_mb", "protein_coding_genes", "busco_complete_pct"]
+    df[numeric] = df[numeric].apply(pd.to_numeric, errors="coerce")
     for col in ["size_mb", "contig_n50_mb", "scaffold_n50_mb"]:
         df[col] = (df[col] / 1e6).round(2)
     df["busco_complete_pct"] = (df["busco_complete_pct"] * 100).round(1)

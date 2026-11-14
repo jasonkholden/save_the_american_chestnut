@@ -4,6 +4,7 @@ import { api, type Analysis } from '../api'
 import ChromosomeDotPlot, { type ChromRow, type PlotSeries } from '../components/ChromosomeDotPlot'
 import DataTable, { type Column } from '../components/DataTable'
 import StripPlot, { type StripGroup } from '../components/StripPlot'
+import ResponseBars, { type ResponseRow } from '../components/ResponseBars'
 import TradeoffPlot, { type Band, type TradeoffPoint } from '../components/TradeoffPlot'
 import { ErrorMessage, Loading } from '../components/Status'
 import { useFetch } from '../useFetch'
@@ -149,7 +150,62 @@ function ResistanceTradeoff({ a }: { a: Analysis }) {
   )
 }
 
+const SPECIES_NAME: Record<string, string> = { mollissima: 'Chinese', dentata: 'American' }
+const speciesFmt = (v: unknown) => SPECIES_NAME[String(v)] ?? String(v)
+const dayFmt = (v: unknown) => String(v).replace('dpi', ' days')
+
+function BlightResponse({ a }: { a: Analysis }) {
+  return (
+    <>
+      <h2>American chestnut reacts to the fungus with more genes</h2>
+      <p>
+        Number of genes whose expression changes at least twofold in inoculated stems compared
+        with wounded-only stems. Hover a pair of bars for the counts.
+      </p>
+      <ResponseBars rows={a.tables.summary as unknown as ResponseRow[]} />
+      <DataTable rows={a.tables.summary} columns={[
+        { key: 'species', label: 'Species', format: speciesFmt },
+        { key: 'timepoint', label: 'Time', format: dayFmt, nowrap: true },
+        { key: 'inoculated', label: 'Inoculated samples', numeric: true },
+        { key: 'wounded', label: 'Wounded samples', numeric: true },
+        { key: 'genotypes', label: 'Trees', numeric: true },
+        { key: 'genes_tested', label: 'Genes tested', numeric: true, format: num(0) },
+        { key: 'up', label: 'Up', numeric: true, format: num(0) },
+        { key: 'down', label: 'Down', numeric: true, format: num(0) },
+      ]} />
+      <h2>Checking our work against the authors'</h2>
+      <p>
+        We re-ran the analysis from the published counts and compared every gene with the
+        authors' own results. Correlation is between fold changes; the Jaccard index is the share
+        of responsive genes found by both analyses.
+      </p>
+      <DataTable rows={a.tables.authors_check} columns={[
+        { key: 'species', label: 'Species', format: speciesFmt },
+        { key: 'timepoint', label: 'Time', format: dayFmt, nowrap: true },
+        { key: 'genes_compared', label: 'Genes compared', numeric: true, format: num(0) },
+        { key: 'lfc_pearson', label: 'Fold-change correlation', numeric: true, format: num(3) },
+        { key: 'degs_ours', label: 'Responsive (ours)', numeric: true, format: num(0) },
+        { key: 'degs_authors', label: 'Responsive (authors)', numeric: true, format: num(0) },
+        { key: 'jaccard', label: 'Jaccard', numeric: true, format: num(2) },
+      ]} />
+      <h2>Most strongly induced genes</h2>
+      <p>
+        Gene names are identifiers from the Ellis-1 and Mahogany genome annotations; public
+        functional descriptions for these genes are not yet linked here.
+      </p>
+      <DataTable rows={a.tables.top_up} columns={[
+        { key: 'species', label: 'Species', format: speciesFmt },
+        { key: 'timepoint', label: 'Time', format: dayFmt, nowrap: true },
+        { key: 'gene', label: 'Gene', nowrap: true },
+        { key: 'log2fc', label: 'log₂ fold change', numeric: true, format: num(2) },
+        { key: 'base_mean', label: 'Mean count', numeric: true, format: num(0) },
+      ]} />
+    </>
+  )
+}
+
 const VIEWS: Record<string, (props: { a: Analysis }) => React.ReactNode> = {
+  'blight-response': BlightResponse,
   'resistance-tradeoff': ResistanceTradeoff,
   'genome-assemblies': GenomeAssemblies,
   'climate-snps': ClimateSnps,

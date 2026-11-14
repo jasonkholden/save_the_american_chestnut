@@ -1,0 +1,440 @@
+{
+ "id": "blight-response",
+ "title": "How chestnuts respond to blight infection",
+ "summary": "An independent reanalysis of RNA-seq from resistant Chinese and susceptible American chestnut stems after inoculation with the blight fungus.",
+ "question": "Do resistant Chinese chestnuts switch on more genes, or switch them on sooner, than susceptible American chestnuts when the blight fungus attacks?",
+ "method": "Westbrook et al. (2026) inoculated stems with *Cryphonectria parasitica* or wounded them without the fungus, and sequenced RNA 3 and 10 days later. We used their published count matrices: American chestnut samples aligned to the Ellis-1 genome and Chinese chestnut samples aligned to the Mahogany genome. Libraries sequenced on two flow cells were matched to their merged columns.\n\nFor each species and time point we ran PyDESeq2 comparing inoculated with wound-only stems, with tree genotype as a covariate where more than one genotype was sampled. A gene counts as responsive if its adjusted P < 0.05 and its expression changes at least 2-fold. Comparing inoculated with wounded stems removes the general wound response, leaving the response to the fungus.\n\nTo check our work we compared our fold changes with the authors' own DESeq2 results (Supplementary Data 16). **Caveats:** American chestnut at 10 days has only three inoculated and three wounded samples from a single tree, so that comparison has little power. The two species are aligned to different genomes, so gene counts are comparable between species only approximately.",
+ "findings": [
+  "Three days after inoculation, susceptible American chestnut changes the expression of more genes than resistant Chinese chestnut: 6,735 versus 3,351 in our analysis (2.0\u00d7), and 4,459 versus 3,099 in the authors' (1.4\u00d7). The exact ratio depends on modelling choices; the direction does not.",
+  "A bigger response doesn't mean a better defence. A likely reading is that the fungus spreads faster in American stems, so more tissue is under attack and more genes react; the size of the response alone does not show which genes protect the tree.",
+  "By 10 days Chinese chestnut has 4,826 responsive genes and American chestnut 3,092. The American 10-day comparison has three samples per group from a single tree, so it has much less statistical power.",
+  "Our independent reanalysis reproduces the authors' results in all 4 comparisons: fold changes correlate at r = 0.95\u20130.99, and the sets of responsive genes overlap with a Jaccard index of 0.62\u20130.98."
+ ],
+ "sources": [
+  {
+   "name": "Westbrook et al. 2026, Science",
+   "url": "https://doi.org/10.1126/science.adw3225"
+  },
+  {
+   "name": "Data: Dryad doi:10.5061/dryad.4xgxd25mj (CC0), Supplementary Data 13\u201316",
+   "url": "https://doi.org/10.5061/dryad.4xgxd25mj"
+  },
+  {
+   "name": "Muzellec et al. 2023, PyDESeq2: a python package for bulk RNA-seq differential expression analysis, Bioinformatics",
+   "url": "https://doi.org/10.1093/bioinformatics/btad547"
+  },
+  {
+   "name": "Love, Huber & Anders 2014, Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2, Genome Biology",
+   "url": "https://doi.org/10.1186/s13059-014-0550-8"
+  }
+ ],
+ "generated": "2026-11-13",
+ "tables": {
+  "summary": [
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "inoculated": 6,
+    "wounded": 6,
+    "genotypes": 2,
+    "genes_tested": 22063,
+    "up": 1889,
+    "down": 1462
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "inoculated": 6,
+    "wounded": 6,
+    "genotypes": 2,
+    "genes_tested": 21155,
+    "up": 2080,
+    "down": 2746
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "inoculated": 7,
+    "wounded": 8,
+    "genotypes": 3,
+    "genes_tested": 25874,
+    "up": 2900,
+    "down": 3835
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "inoculated": 3,
+    "wounded": 3,
+    "genotypes": 1,
+    "genes_tested": 21908,
+    "up": 1519,
+    "down": 1573
+   }
+  ],
+  "authors_check": [
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "genes_compared": 22193,
+    "lfc_pearson": 0.977,
+    "degs_ours": 3351,
+    "degs_authors": 3099,
+    "degs_shared": 2976,
+    "jaccard": 0.857
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "genes_compared": 22293,
+    "lfc_pearson": 0.948,
+    "degs_ours": 4826,
+    "degs_authors": 4384,
+    "degs_shared": 4289,
+    "jaccard": 0.872
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "genes_compared": 26006,
+    "lfc_pearson": 0.946,
+    "degs_ours": 6734,
+    "degs_authors": 4459,
+    "degs_shared": 4280,
+    "jaccard": 0.619
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "genes_compared": 24104,
+    "lfc_pearson": 0.993,
+    "degs_ours": 3092,
+    "degs_authors": 3121,
+    "degs_shared": 3080,
+    "jaccard": 0.983
+   }
+  ],
+  "top_up": [
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.11G107400.v1.1",
+    "log2fc": 12.66,
+    "padj": 1.49e-33,
+    "base_mean": 1117.0
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.04G012400.v1.1",
+    "log2fc": 12.05,
+    "padj": 3.43e-75,
+    "base_mean": 5219.6
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.04G012800.v1.1",
+    "log2fc": 11.95,
+    "padj": 2.42e-16,
+    "base_mean": 387.8
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.12G012700.v1.1",
+    "log2fc": 11.89,
+    "padj": 4.12e-66,
+    "base_mean": 6275.8
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.07G057700.v1.1",
+    "log2fc": 11.41,
+    "padj": 2.16e-40,
+    "base_mean": 1017.4
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.03G061200.v1.1",
+    "log2fc": 11.32,
+    "padj": 5.35e-100,
+    "base_mean": 11322.9
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.11G043400.v1.1",
+    "log2fc": 10.86,
+    "padj": 3.02e-64,
+    "base_mean": 4199.1
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.06G096700.v1.1",
+    "log2fc": 10.85,
+    "padj": 0.0,
+    "base_mean": 160.3
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.11G044600.v1.1",
+    "log2fc": 10.53,
+    "padj": 1.36e-62,
+    "base_mean": 18647.5
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "3dpi",
+    "gene": "CmMahoganyH1.04G153500.v1.1",
+    "log2fc": 10.23,
+    "padj": 5.74e-48,
+    "base_mean": 2042.5
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.11G107400.v1.1",
+    "log2fc": 12.91,
+    "padj": 8.28e-19,
+    "base_mean": 711.9
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.07G161800.v1.1",
+    "log2fc": 11.95,
+    "padj": 1.54e-61,
+    "base_mean": 24481.5
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.11G087400.v1.1",
+    "log2fc": 11.58,
+    "padj": 2.76e-29,
+    "base_mean": 1517.9
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.03G163100.v1.1",
+    "log2fc": 10.68,
+    "padj": 1e-10,
+    "base_mean": 150.0
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.08G094200.v1.1",
+    "log2fc": 10.46,
+    "padj": 0.0,
+    "base_mean": 138.6
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.01G026900.v1.1",
+    "log2fc": 10.37,
+    "padj": 7.42e-55,
+    "base_mean": 1049.5
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.01G013400.v1.1",
+    "log2fc": 10.35,
+    "padj": 1.19e-36,
+    "base_mean": 1481.3
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.10G018500.v1.1",
+    "log2fc": 10.32,
+    "padj": 3.67e-18,
+    "base_mean": 1588.4
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.07G114000.v1.1",
+    "log2fc": 10.24,
+    "padj": 1e-10,
+    "base_mean": 1113.8
+   },
+   {
+    "species": "mollissima",
+    "timepoint": "10dpi",
+    "gene": "CmMahoganyH1.07G113500.v1.1",
+    "log2fc": 9.88,
+    "padj": 0.0,
+    "base_mean": 628.9
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.04G011600.v1.1",
+    "log2fc": 14.44,
+    "padj": 0.0,
+    "base_mean": 3854.8
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.04G011700.v1.1",
+    "log2fc": 14.37,
+    "padj": 0.0,
+    "base_mean": 2466.7
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.04G011200.v1.1",
+    "log2fc": 13.65,
+    "padj": 5.58e-37,
+    "base_mean": 18993.2
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.09G163000.v1.1",
+    "log2fc": 12.57,
+    "padj": 3.33e-19,
+    "base_mean": 699.6
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.04G154300.v1.1",
+    "log2fc": 12.26,
+    "padj": 1.69e-29,
+    "base_mean": 6432.7
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.06G132700.v1.1",
+    "log2fc": 12.02,
+    "padj": 2.07e-22,
+    "base_mean": 876.4
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.04G011800.v1.1",
+    "log2fc": 11.71,
+    "padj": 2.56e-21,
+    "base_mean": 24688.3
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.04G015200.v1.1",
+    "log2fc": 11.5,
+    "padj": 0.0,
+    "base_mean": 1700.3
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.09G213300.v1.1",
+    "log2fc": 11.32,
+    "padj": 3.51e-21,
+    "base_mean": 4159.8
+   },
+   {
+    "species": "dentata",
+    "timepoint": "3dpi",
+    "gene": "Caden.09G162100.v1.1",
+    "log2fc": 11.04,
+    "padj": 0.0,
+    "base_mean": 947.2
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.04G031300.v1.1",
+    "log2fc": 13.71,
+    "padj": 6.47e-05,
+    "base_mean": 583.4
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.02G042600.v1.1",
+    "log2fc": 12.42,
+    "padj": 0.000217,
+    "base_mean": 239.2
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.07G140400.v1.1",
+    "log2fc": 12.14,
+    "padj": 0.000585,
+    "base_mean": 197.2
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.02G048100.v1.1",
+    "log2fc": 11.87,
+    "padj": 0.000477,
+    "base_mean": 164.7
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.05G007300.v1.1",
+    "log2fc": 11.7,
+    "padj": 0.000189,
+    "base_mean": 146.7
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.11G084500.v1.1",
+    "log2fc": 11.38,
+    "padj": 0.00169,
+    "base_mean": 117.6
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.03G110900.v1.1",
+    "log2fc": 11.33,
+    "padj": 0.00173,
+    "base_mean": 113.9
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.04G015800.v1.1",
+    "log2fc": 11.0,
+    "padj": 7.22e-08,
+    "base_mean": 3518.8
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.01G176700.v1.1",
+    "log2fc": 10.88,
+    "padj": 1.66e-07,
+    "base_mean": 3842.9
+   },
+   {
+    "species": "dentata",
+    "timepoint": "10dpi",
+    "gene": "Caden.12G198700.v1.1",
+    "log2fc": 10.81,
+    "padj": 0.001,
+    "base_mean": 78.4
+   }
+  ]
+ }
+}

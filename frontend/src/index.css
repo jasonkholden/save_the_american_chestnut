@@ -260,3 +260,9 @@ main { padding: 0 var(--gutter) 64px; }
 .dotplot .ref-label { font: 12px var(--sans); fill: var(--spruce-soft); }
 .dotplot .hit--band { fill: var(--spruce); fill-opacity: 0.06; }
 .tooltip--top { top: 8px; right: 24px; transform: none; }
+
+.bar-up { fill: var(--series-2); }
+.bar-down { fill: var(--series-3); }
+.swatch--up { background: var(--series-2); }
+.swatch--down { background: var(--series-3); }
+.dotplot .axis-zero { stroke: var(--spruce); stroke-width: 1.5; }
