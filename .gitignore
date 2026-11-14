@@ -11,3 +11,7 @@ data/*
 !data/MANIFEST.md
 !data/datasets.json
 *.egg-info/
+# Editor swap/temp files
+*.swp
+*.swo
+*~
