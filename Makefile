@@ -1,11 +1,11 @@
 # Ports: frontend 3009, API 8009 (Vite proxies /api to the API).
 PY := .venv/bin/python
 
-.PHONY: setup api web test lint
+.PHONY: setup api web test lint analyses
 
 setup:
 	python3.11 -m venv .venv
-	.venv/bin/pip install -e 'backend[dev]'
+	.venv/bin/pip install -e 'backend[dev]' -e 'analysis[dev]'
 	cd frontend && npm install
 
 api:
@@ -14,10 +14,15 @@ api:
 web:
 	cd frontend && npm run dev
 
+# Re-run every analysis; downloads are cached in data/raw/.
+analyses:
+	cd analysis && ../.venv/bin/python -m chestnut_analysis all
+
 test:
 	cd backend && ../.venv/bin/pytest -q
+	cd analysis && ../.venv/bin/pytest -q
 	cd frontend && npm test
 
 lint:
-	.venv/bin/ruff check backend
+	.venv/bin/ruff check backend analysis
 	cd frontend && npm run lint

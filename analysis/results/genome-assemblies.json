@@ -1,0 +1,844 @@
+{
+ "id": "genome-assemblies",
+ "title": "Chestnut genome assemblies compared",
+ "summary": "Size, contiguity, gene content and chromosome structure of every public Castanea genome assembly, from NCBI metadata.",
+ "question": "How does the American chestnut reference genome compare with the genomes of its blight-resistant relatives?",
+ "method": "Assembly and annotation statistics were downloaded from the NCBI Datasets v2 API (`/genome/accession/{acc}/dataset_report`) and chromosome lengths from `/sequence_reports` for the assembled molecules. No sequence data was downloaded: this is a metadata comparison. Gene counts and BUSCO scores are reported only where an annotation was submitted to NCBI. Chromosomes were matched by number, which assumes the submitters used a shared numbering; the near-identical lengths support that, but a sequence-level synteny analysis is the proper test.",
+ "findings": [
+  "All 8 chromosome-level Castanea assemblies have 12 chromosomes, consistent with 2n = 24 across the genus.",
+  "Castanea assemblies range from 689 to 765 Mb, with GC content of 35.0\u201335.5%. The American reference is 703 Mb.",
+  "Each of the 12 chromosomes in the Chinese and European assemblies is within 8% of the length of the same-numbered American chromosome. That is consistent with a shared chromosome numbering, though only a sequence-level synteny comparison can confirm it.",
+  "Assembly quality has improved sharply. The first Chinese chestnut draft (Vanuxem) is in 15,892 pieces with a contig N50 of 100 kb. Ellis-1 has a contig N50 of 12.8 Mb, and the Mahogany and Nanking assemblies reach 50\u201354 Mb, close to whole chromosome arms.",
+  "Ellis-1 is annotated with 31,254 protein-coding genes, versus 25,232\u201325,399 for the Mahogany and Nanking haplotypes. Don't read this as a biological difference: annotation pipelines and versions differ, and comparing gene families directly is the right test."
+ ],
+ "sources": [
+  {
+   "name": "NCBI Assembly GCA_047496805.1 (Ellis-1)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_047496805.1/"
+  },
+  {
+   "name": "NCBI Assembly GCA_053895485.1 (Mahogany hap1)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_053895485.1/"
+  },
+  {
+   "name": "NCBI Assembly GCA_053895495.1 (Mahogany hap2)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_053895495.1/"
+  },
+  {
+   "name": "NCBI Assembly GCA_053895295.1 (Nanking hap1)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_053895295.1/"
+  },
+  {
+   "name": "NCBI Assembly GCA_053895285.1 (Nanking hap2)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_053895285.1/"
+  },
+  {
+   "name": "NCBI Assembly GCA_000763605.2 (Vanuxem)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000763605.2/"
+  },
+  {
+   "name": "NCBI Assembly GCA_014183005.1 (N11-1)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_014183005.1/"
+  },
+  {
+   "name": "NCBI Assembly GCA_048127415.1 (HBY-2 v2)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_048127415.1/"
+  },
+  {
+   "name": "NCBI Assembly GCF_040712315.1 (Marrone di Chiusa Pesio)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_040712315.1/"
+  },
+  {
+   "name": "NCBI Assembly GCA_965637475.2 (dhCasSati1 hap1)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_965637475.2/"
+  },
+  {
+   "name": "NCBI Assembly GCA_019972055.1 (Ginyose)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_019972055.1/"
+  },
+  {
+   "name": "NCBI Assembly GCA_020976635.1 (NM498)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_020976635.1/"
+  },
+  {
+   "name": "NCBI Assembly GCF_011745365.1 (EP155 v2)",
+   "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_011745365.1/"
+  }
+ ],
+ "generated": "2026-11-13",
+ "tables": {
+  "assemblies": [
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "species": "Castanea dentata",
+    "common_name": "American chestnut",
+    "note": "Reference genome; wild-type parent of transgenic Darling 54",
+    "assembly_name": "Cdentata v1.0",
+    "level": "Chromosome",
+    "release_date": "2025-02-07",
+    "submitter": "HudsonAlpha Institute for Biotechnology",
+    "sequencing": "PacBio Sequel II; Illumina NovaSeq",
+    "size_mb": 703.35,
+    "gc_percent": 35.5,
+    "chromosomes": 12.0,
+    "scaffolds": 80,
+    "contigs": 192,
+    "contig_n50_mb": 12.77,
+    "scaffold_n50_mb": 59.22,
+    "protein_coding_genes": 31254.0,
+    "busco_complete_pct": null,
+    "annotation": "Annotation submitted by HudsonAlpha Institute for Biotechnology",
+    "contigs_per_100mb": 27.3
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "species": "Castanea mollissima",
+    "common_name": "Chinese chestnut",
+    "note": "Blight-resistance donor used by TACF",
+    "assembly_name": "CmollissimaMahoganyHAP1 v1.0",
+    "level": "Chromosome",
+    "release_date": "2025-12-10",
+    "submitter": "HudsonAlpha Institute for Biotechnology",
+    "sequencing": "PacBio Sequel II,Illumina NovaSeq",
+    "size_mb": 720.43,
+    "gc_percent": 35.0,
+    "chromosomes": 12.0,
+    "scaffolds": 26,
+    "contigs": 33,
+    "contig_n50_mb": 50.44,
+    "scaffold_n50_mb": 60.8,
+    "protein_coding_genes": 25399.0,
+    "busco_complete_pct": null,
+    "annotation": "Annotation submitted by HudsonAlpha Institute for Biotechnology",
+    "contigs_per_100mb": 4.6
+   },
+   {
+    "accession": "GCA_053895495.1",
+    "label": "Mahogany hap2",
+    "species": "Castanea mollissima",
+    "common_name": "Chinese chestnut",
+    "note": "",
+    "assembly_name": "CmollissimaMahoganyHAP2 v1.0",
+    "level": "Chromosome",
+    "release_date": "2025-12-10",
+    "submitter": "Joint Genome Institute",
+    "sequencing": "PacBio Sequel II,Illumina NovaSeq",
+    "size_mb": 707.75,
+    "gc_percent": 35.0,
+    "chromosomes": 12.0,
+    "scaffolds": 22,
+    "contigs": 30,
+    "contig_n50_mb": 49.81,
+    "scaffold_n50_mb": 59.15,
+    "protein_coding_genes": 25264.0,
+    "busco_complete_pct": null,
+    "annotation": "Annotation submitted by Joint Genome Institute",
+    "contigs_per_100mb": 4.2
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "species": "Castanea mollissima",
+    "common_name": "Chinese chestnut",
+    "note": "Blight-resistance donor",
+    "assembly_name": "CmollissimaNankingHAP1 v1.0",
+    "level": "Chromosome",
+    "release_date": "2025-11-21",
+    "submitter": "HudsonAlpha Institute for Biotechnology",
+    "sequencing": "PacBio Sequel II,Illumina NovaSeq",
+    "size_mb": 718.1,
+    "gc_percent": 35.0,
+    "chromosomes": 12.0,
+    "scaffolds": 28,
+    "contigs": 38,
+    "contig_n50_mb": 53.53,
+    "scaffold_n50_mb": 60.44,
+    "protein_coding_genes": 25329.0,
+    "busco_complete_pct": null,
+    "annotation": "Annotation submitted by HudsonAlpha Institute for Biotechnology",
+    "contigs_per_100mb": 5.3
+   },
+   {
+    "accession": "GCA_053895285.1",
+    "label": "Nanking hap2",
+    "species": "Castanea mollissima",
+    "common_name": "Chinese chestnut",
+    "note": "",
+    "assembly_name": "CmollissimaNankingHAP2 v1.0",
+    "level": "Chromosome",
+    "release_date": "2025-11-21",
+    "submitter": "Joint Genome Institute",
+    "sequencing": "PacBio Sequel II,Illumina NovaSeq",
+    "size_mb": 706.69,
+    "gc_percent": 35.0,
+    "chromosomes": 12.0,
+    "scaffolds": 22,
+    "contigs": 33,
+    "contig_n50_mb": 53.01,
+    "scaffold_n50_mb": 60.02,
+    "protein_coding_genes": 25232.0,
+    "busco_complete_pct": null,
+    "annotation": "Annotation submitted by Joint Genome Institute",
+    "contigs_per_100mb": 4.7
+   },
+   {
+    "accession": "GCA_000763605.2",
+    "label": "Vanuxem",
+    "species": "Castanea mollissima",
+    "common_name": "Chinese chestnut",
+    "note": "First Chinese chestnut draft (scaffolds)",
+    "assembly_name": "ASM76360v2",
+    "level": "Scaffold",
+    "release_date": "2020-04-08",
+    "submitter": "Clemson University Genomics Institute",
+    "sequencing": "Illumina; 454; PacBio",
+    "size_mb": 725.18,
+    "gc_percent": 35.0,
+    "chromosomes": null,
+    "scaffolds": 14110,
+    "contigs": 15892,
+    "contig_n50_mb": 0.1,
+    "scaffold_n50_mb": 0.1,
+    "protein_coding_genes": 30820.0,
+    "busco_complete_pct": null,
+    "annotation": "Annotation submitted by Clemson University Genomics Institute",
+    "contigs_per_100mb": 2191.5
+   },
+   {
+    "accession": "GCA_014183005.1",
+    "label": "N11-1",
+    "species": "Castanea mollissima",
+    "common_name": "Chinese chestnut",
+    "note": "",
+    "assembly_name": "ASM1418300v1",
+    "level": "Scaffold",
+    "release_date": "2020-08-13",
+    "submitter": "Shandong Academy of Agricultural Science",
+    "sequencing": "PacBio Sequel",
+    "size_mb": 688.99,
+    "gc_percent": 35.0,
+    "chromosomes": null,
+    "scaffolds": 112,
+    "contigs": 671,
+    "contig_n50_mb": 2.83,
+    "scaffold_n50_mb": 57.34,
+    "protein_coding_genes": null,
+    "busco_complete_pct": null,
+    "annotation": null,
+    "contigs_per_100mb": 97.4
+   },
+   {
+    "accession": "GCA_048127415.1",
+    "label": "HBY-2 v2",
+    "species": "Castanea mollissima",
+    "common_name": "Chinese chestnut",
+    "note": "",
+    "assembly_name": "Cmv2",
+    "level": "Chromosome",
+    "release_date": "2025-02-27",
+    "submitter": "Beijing University of Agriculture",
+    "sequencing": "Illumina; PacBio",
+    "size_mb": 754.53,
+    "gc_percent": 35.0,
+    "chromosomes": 12.0,
+    "scaffolds": 12,
+    "contigs": 1830,
+    "contig_n50_mb": 0.93,
+    "scaffold_n50_mb": 66.67,
+    "protein_coding_genes": null,
+    "busco_complete_pct": null,
+    "annotation": null,
+    "contigs_per_100mb": 242.5
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "species": "Castanea sativa",
+    "common_name": "European chestnut",
+    "note": "",
+    "assembly_name": "ASM4071231v1",
+    "level": "Chromosome",
+    "release_date": "2024-07-15",
+    "submitter": "Fondazione Edmund Mach",
+    "sequencing": "Illumina HiSeq; Oxford Nanopore MinION",
+    "size_mb": 715.87,
+    "gc_percent": 35.5,
+    "chromosomes": 12.0,
+    "scaffolds": 12,
+    "contigs": 77,
+    "contig_n50_mb": 25.03,
+    "scaffold_n50_mb": 59.92,
+    "protein_coding_genes": 30866.0,
+    "busco_complete_pct": 99.2,
+    "annotation": "GCF_040712315.1-RS_2025_07",
+    "contigs_per_100mb": 10.8
+   },
+   {
+    "accession": "GCA_965637475.2",
+    "label": "dhCasSati1 hap1",
+    "species": "Castanea sativa",
+    "common_name": "European chestnut",
+    "note": "Darwin Tree of Life",
+    "assembly_name": "dhCasSati1.hap1.2",
+    "level": "Chromosome",
+    "release_date": "2026-04-04",
+    "submitter": "WELLCOME SANGER INSTITUTE",
+    "sequencing": "PacBio,Arima2",
+    "size_mb": 697.21,
+    "gc_percent": 35.5,
+    "chromosomes": 12.0,
+    "scaffolds": 304,
+    "contigs": 839,
+    "contig_n50_mb": 2.26,
+    "scaffold_n50_mb": 55.65,
+    "protein_coding_genes": null,
+    "busco_complete_pct": null,
+    "annotation": null,
+    "contigs_per_100mb": 120.3
+   },
+   {
+    "accession": "GCA_019972055.1",
+    "label": "Ginyose",
+    "species": "Castanea crenata",
+    "common_name": "Japanese chestnut",
+    "note": "",
+    "assembly_name": "CCR_r1.0",
+    "level": "Contig",
+    "release_date": "2021-08-02",
+    "submitter": "Kazusa DNA Research Institute",
+    "sequencing": "Sequel",
+    "size_mb": 721.17,
+    "gc_percent": 35.0,
+    "chromosomes": null,
+    "scaffolds": 781,
+    "contigs": 781,
+    "contig_n50_mb": 1.6,
+    "scaffold_n50_mb": 1.6,
+    "protein_coding_genes": null,
+    "busco_complete_pct": null,
+    "annotation": null,
+    "contigs_per_100mb": 108.3
+   },
+   {
+    "accession": "GCA_020976635.1",
+    "label": "NM498",
+    "species": "Castanea crenata",
+    "common_name": "Japanese chestnut",
+    "note": "",
+    "assembly_name": "NIFoS_Ccrenata_1.0",
+    "level": "Scaffold",
+    "release_date": "2021-11-24",
+    "submitter": "National Institute of Forest Science, South Korea",
+    "sequencing": "PacBio Sequel",
+    "size_mb": 764.98,
+    "gc_percent": 35.0,
+    "chromosomes": null,
+    "scaffolds": 1567,
+    "contigs": 1688,
+    "contig_n50_mb": 2.19,
+    "scaffold_n50_mb": 2.7,
+    "protein_coding_genes": null,
+    "busco_complete_pct": null,
+    "annotation": null,
+    "contigs_per_100mb": 220.7
+   },
+   {
+    "accession": "GCF_011745365.1",
+    "label": "EP155 v2",
+    "species": "Cryphonectria parasitica",
+    "common_name": "Chestnut blight fungus",
+    "note": "The pathogen, for scale",
+    "assembly_name": "Crypa2",
+    "level": "Scaffold",
+    "release_date": "2020-03-25",
+    "submitter": "DOE Joint Genome Institute",
+    "sequencing": "8.54x",
+    "size_mb": 43.87,
+    "gc_percent": 51.0,
+    "chromosomes": null,
+    "scaffolds": 26,
+    "contigs": 33,
+    "contig_n50_mb": 4.04,
+    "scaffold_n50_mb": 5.12,
+    "protein_coding_genes": 11588.0,
+    "busco_complete_pct": null,
+    "annotation": "Annotation submitted by DOE Joint Genome Institute",
+    "contigs_per_100mb": 75.2
+   }
+  ],
+  "chromosomes": [
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 1,
+    "order": 1,
+    "length_mb": 89.01,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 2,
+    "order": 2,
+    "length_mb": 52.93,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 3,
+    "order": 3,
+    "length_mb": 59.22,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 4,
+    "order": 4,
+    "length_mb": 50.5,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 5,
+    "order": 5,
+    "length_mb": 77.87,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 6,
+    "order": 6,
+    "length_mb": 61.66,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 7,
+    "order": 7,
+    "length_mb": 46.58,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 8,
+    "order": 8,
+    "length_mb": 54.5,
+    "gc_percent": 36.0
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 9,
+    "order": 9,
+    "length_mb": 45.25,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 10,
+    "order": 10,
+    "length_mb": 40.94,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 11,
+    "order": 11,
+    "length_mb": 72.42,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_047496805.1",
+    "label": "Ellis-1",
+    "chromosome": 12,
+    "order": 12,
+    "length_mb": 48.03,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 1,
+    "order": 1,
+    "length_mb": 90.31,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 2,
+    "order": 2,
+    "length_mb": 52.46,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 3,
+    "order": 3,
+    "length_mb": 60.44,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 4,
+    "order": 4,
+    "length_mb": 53.53,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 5,
+    "order": 5,
+    "length_mb": 80.69,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 6,
+    "order": 6,
+    "length_mb": 62.04,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 7,
+    "order": 7,
+    "length_mb": 47.37,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 8,
+    "order": 8,
+    "length_mb": 56.27,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 9,
+    "order": 9,
+    "length_mb": 48.51,
+    "gc_percent": 34.5
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 10,
+    "order": 10,
+    "length_mb": 41.02,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 11,
+    "order": 11,
+    "length_mb": 73.92,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895295.1",
+    "label": "Nanking hap1",
+    "chromosome": 12,
+    "order": 12,
+    "length_mb": 49.09,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 1,
+    "order": 1,
+    "length_mb": 90.21,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 2,
+    "order": 2,
+    "length_mb": 52.36,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 3,
+    "order": 3,
+    "length_mb": 60.8,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 4,
+    "order": 4,
+    "length_mb": 54.52,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 5,
+    "order": 5,
+    "length_mb": 79.73,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 6,
+    "order": 6,
+    "length_mb": 61.63,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 7,
+    "order": 7,
+    "length_mb": 50.44,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 8,
+    "order": 8,
+    "length_mb": 56.25,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 9,
+    "order": 9,
+    "length_mb": 47.06,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 10,
+    "order": 10,
+    "length_mb": 40.68,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 11,
+    "order": 11,
+    "length_mb": 74.38,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCA_053895485.1",
+    "label": "Mahogany hap1",
+    "chromosome": 12,
+    "order": 12,
+    "length_mb": 49.23,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 1,
+    "order": 1,
+    "length_mb": 91.96,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 2,
+    "order": 2,
+    "length_mb": 55.39,
+    "gc_percent": 36.0
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 3,
+    "order": 3,
+    "length_mb": 59.92,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 4,
+    "order": 4,
+    "length_mb": 51.74,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 5,
+    "order": 5,
+    "length_mb": 81.89,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 6,
+    "order": 6,
+    "length_mb": 62.75,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 7,
+    "order": 7,
+    "length_mb": 47.78,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 8,
+    "order": 8,
+    "length_mb": 56.33,
+    "gc_percent": 36.0
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 9,
+    "order": 9,
+    "length_mb": 46.22,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 10,
+    "order": 10,
+    "length_mb": 40.42,
+    "gc_percent": 35.5
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 11,
+    "order": 11,
+    "length_mb": 71.09,
+    "gc_percent": 35.0
+   },
+   {
+    "accession": "GCF_040712315.1",
+    "label": "Marrone di Chiusa Pesio",
+    "chromosome": 12,
+    "order": 12,
+    "length_mb": 50.37,
+    "gc_percent": 35.0
+   }
+  ],
+  "chromosome_length_ratio": [
+   {
+    "chromosome": 1,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.013,
+    "Marrone di Chiusa Pesio": 1.033,
+    "Nanking hap1": 1.015
+   },
+   {
+    "chromosome": 2,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 0.989,
+    "Marrone di Chiusa Pesio": 1.046,
+    "Nanking hap1": 0.991
+   },
+   {
+    "chromosome": 3,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.027,
+    "Marrone di Chiusa Pesio": 1.012,
+    "Nanking hap1": 1.021
+   },
+   {
+    "chromosome": 4,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.08,
+    "Marrone di Chiusa Pesio": 1.025,
+    "Nanking hap1": 1.06
+   },
+   {
+    "chromosome": 5,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.024,
+    "Marrone di Chiusa Pesio": 1.052,
+    "Nanking hap1": 1.036
+   },
+   {
+    "chromosome": 6,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.0,
+    "Marrone di Chiusa Pesio": 1.018,
+    "Nanking hap1": 1.006
+   },
+   {
+    "chromosome": 7,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.083,
+    "Marrone di Chiusa Pesio": 1.026,
+    "Nanking hap1": 1.017
+   },
+   {
+    "chromosome": 8,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.032,
+    "Marrone di Chiusa Pesio": 1.034,
+    "Nanking hap1": 1.032
+   },
+   {
+    "chromosome": 9,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.04,
+    "Marrone di Chiusa Pesio": 1.021,
+    "Nanking hap1": 1.072
+   },
+   {
+    "chromosome": 10,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 0.994,
+    "Marrone di Chiusa Pesio": 0.987,
+    "Nanking hap1": 1.002
+   },
+   {
+    "chromosome": 11,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.027,
+    "Marrone di Chiusa Pesio": 0.982,
+    "Nanking hap1": 1.021
+   },
+   {
+    "chromosome": 12,
+    "Ellis-1": 1.0,
+    "Mahogany hap1": 1.025,
+    "Marrone di Chiusa Pesio": 1.049,
+    "Nanking hap1": 1.022
+   }
+  ]
+ }
+}

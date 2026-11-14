@@ -1,0 +1,131 @@
+[
+ {
+  "id": "ellis-genome",
+  "name": "American chestnut reference genome (Ellis-1, Cdentata v1.0)",
+  "organism": "Castanea dentata",
+  "kind": "Genome assembly + annotation",
+  "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_047496805.1/",
+  "access": "Open (NCBI)",
+  "size": "703 Mb",
+  "citation": "Westbrook et al. 2026, Science"
+ },
+ {
+  "id": "westbrook-2026-dryad",
+  "name": "Westbrook et al. 2026 data: phenotypes, 93k-SNP genotypes, QTL, RNA-seq counts",
+  "organism": "Castanea spp.",
+  "kind": "Phenotypes, genotypes, expression",
+  "url": "https://doi.org/10.5061/dryad.4xgxd25mj",
+  "access": "Open (Dryad, CC0); bulk download needs a free Dryad account",
+  "size": "293 MB",
+  "citation": "Westbrook et al. 2026, Science"
+ },
+ {
+  "id": "mahogany-genome",
+  "name": "Chinese chestnut 'Mahogany' genome (2 haplotypes)",
+  "organism": "Castanea mollissima",
+  "kind": "Genome assembly + annotation",
+  "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_053895485.1/",
+  "access": "Open (NCBI)",
+  "size": "720 / 708 Mb",
+  "citation": "Westbrook et al. 2026, Science"
+ },
+ {
+  "id": "nanking-genome",
+  "name": "Chinese chestnut 'Nanking' genome (2 haplotypes)",
+  "organism": "Castanea mollissima",
+  "kind": "Genome assembly + annotation",
+  "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_053895295.1/",
+  "access": "Open (NCBI)",
+  "size": "718 / 707 Mb",
+  "citation": "Westbrook et al. 2026, Science"
+ },
+ {
+  "id": "vanuxem-genome",
+  "name": "Chinese chestnut 'Vanuxem' draft genome",
+  "organism": "Castanea mollissima",
+  "kind": "Genome assembly",
+  "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_000763605.2/",
+  "access": "Open (NCBI)",
+  "size": "725 Mb",
+  "citation": "Staton et al. 2020, Tree Genet Genomes"
+ },
+ {
+  "id": "sativa-genome",
+  "name": "European chestnut 'Marrone di Chiusa Pesio' genome",
+  "organism": "Castanea sativa",
+  "kind": "Genome assembly + RefSeq annotation",
+  "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_040712315.1/",
+  "access": "Open (NCBI)",
+  "size": "716 Mb"
+ },
+ {
+  "id": "crenata-genome",
+  "name": "Japanese chestnut 'Ginyose' genome",
+  "organism": "Castanea crenata",
+  "kind": "Genome assembly",
+  "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_019972055.1/",
+  "access": "Open (NCBI)",
+  "size": "721 Mb",
+  "citation": "Shirasawa et al. 2021, DNA Research"
+ },
+ {
+  "id": "tacf-gbs",
+  "name": "TACF breeding population genotyping-by-sequencing reads",
+  "organism": "Castanea spp.",
+  "kind": "Raw reads (GBS)",
+  "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA507748",
+  "access": "Open (NCBI SRA)",
+  "size": "~1.6 TB, 3,277 runs",
+  "citation": "Westbrook et al. 2026, Science"
+ },
+ {
+  "id": "rangewide-wgs",
+  "name": "Range-wide whole-genome resequencing of wild American chestnut",
+  "organism": "Castanea dentata",
+  "kind": "Raw reads (WGS)",
+  "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA804196",
+  "access": "Open (NCBI SRA)",
+  "size": "~1.8 TB, 386 runs",
+  "citation": "Sandercock et al. 2022, Mol Ecol"
+ },
+ {
+  "id": "climate-snps",
+  "name": "Climate-associated SNPs, genetic map and seed zones",
+  "organism": "Castanea dentata",
+  "kind": "Variants (VCF), map",
+  "url": "https://doi.org/10.5281/zenodo.10676843",
+  "access": "Open (Zenodo, CC-BY 4.0)",
+  "size": "1.6 MB",
+  "citation": "Sandercock et al. 2024, PNAS"
+ },
+ {
+  "id": "westbrook-2020",
+  "name": "Backcross genomic selection genotypes and phenotypes (B3F2)",
+  "organism": "Castanea spp.",
+  "kind": "Variants (VCF), phenotypes",
+  "url": "https://doi.org/10.5061/dryad.8w9ghx3gn",
+  "access": "Open (Dryad, CC0)",
+  "size": "1 GB",
+  "citation": "Westbrook et al. 2020, Evol Appl"
+ },
+ {
+  "id": "darling54-garden",
+  "name": "Darling 54 transgenic common-garden survival and growth",
+  "organism": "Castanea dentata",
+  "kind": "Phenotypes",
+  "url": "https://doi.org/10.5061/dryad.ht76hdrvt",
+  "access": "Open (Dryad, CC0)",
+  "size": "0.4 MB",
+  "citation": "Wegner et al. 2025, For Ecol Manage"
+ },
+ {
+  "id": "blight-fungus-genome",
+  "name": "Chestnut blight fungus genome (EP155 v2)",
+  "organism": "Cryphonectria parasitica",
+  "kind": "Genome assembly + annotation",
+  "url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_011745365.1/",
+  "access": "Open (NCBI)",
+  "size": "44 Mb",
+  "citation": "Crouch et al. 2020, Phytopathology"
+ }
+]

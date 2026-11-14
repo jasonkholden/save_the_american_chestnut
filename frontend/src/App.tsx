@@ -1,20 +1,27 @@
+import { lazy, Suspense, type ReactNode } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Layout from './components/Layout'
-import ArticlePage from './pages/ArticlePage'
-import Home from './pages/Home'
-import ResearchPage from './pages/ResearchPage'
-import TrackPage from './pages/TrackPage'
 import { NotFoundError } from './api'
-import { ErrorMessage } from './components/Status'
+import Layout from './components/Layout'
+import { ErrorMessage, Loading } from './components/Status'
+import Home from './pages/Home'
+
+// Pages beyond the home page load on demand to keep the first download small.
+const TrackPage = lazy(() => import('./pages/TrackPage'))
+const ArticlePage = lazy(() => import('./pages/ArticlePage'))
+const ResearchPage = lazy(() => import('./pages/ResearchPage'))
+const AnalysisPage = lazy(() => import('./pages/AnalysisPage'))
+
+const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>
 
 const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
       { path: '/', element: <Home /> },
-      { path: '/learn/:track', element: <TrackPage /> },
-      { path: '/learn/:track/:slug', element: <ArticlePage /> },
-      { path: '/research', element: <ResearchPage /> },
+      { path: '/learn/:track', element: page(<TrackPage />) },
+      { path: '/learn/:track/:slug', element: page(<ArticlePage />) },
+      { path: '/research', element: page(<ResearchPage />) },
+      { path: '/research/:id', element: page(<AnalysisPage />) },
       { path: '*', element: <ErrorMessage error={new NotFoundError()} /> },
     ],
   },

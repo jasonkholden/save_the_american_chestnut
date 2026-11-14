@@ -37,6 +37,21 @@ export interface Dataset {
   citation?: string
 }
 
+export interface AnalysisSummary {
+  id: string
+  title: string
+  summary: string
+  question: string
+  generated: string
+}
+
+export interface Analysis extends AnalysisSummary {
+  method: string
+  findings: string[]
+  sources: { name: string; url: string }[]
+  tables: Record<string, Record<string, string | number | null>[]>
+}
+
 export class NotFoundError extends Error {}
 
 async function getJson<T>(path: string): Promise<T> {
@@ -52,4 +67,6 @@ export const api = {
   page: (track: string, slug: string) =>
     getJson<Page>(`/api/pages/${encodeURIComponent(track)}/${encodeURIComponent(slug)}`),
   datasets: () => getJson<Dataset[]>('/api/datasets'),
+  analyses: () => getJson<AnalysisSummary[]>('/api/analyses'),
+  analysis: (id: string) => getJson<Analysis>(`/api/analyses/${encodeURIComponent(id)}`),
 }

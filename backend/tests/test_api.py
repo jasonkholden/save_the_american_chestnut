@@ -52,3 +52,18 @@ def test_not_found_and_traversal(client, path):
 
 def test_datasets_empty_when_missing(client):
     assert client.get("/api/datasets").json() == []
+
+
+def test_analyses_list_and_detail(client, tmp_path, monkeypatch):
+    results = tmp_path / "results"
+    results.mkdir()
+    (results / "genome-assemblies.json").write_text(
+        '{"id": "genome-assemblies", "title": "T", "summary": "S", "question": "Q",'
+        ' "generated": "2026-01-01", "tables": {"a": [{"x": 1}]}}')
+    monkeypatch.setattr(config, "RESULTS_DIR", results)
+    listing = client.get("/api/analyses").json()
+    assert listing == [{"id": "genome-assemblies", "title": "T", "summary": "S", "question": "Q",
+                        "generated": "2026-01-01"}]
+    assert client.get("/api/analyses/genome-assemblies").json()["tables"]["a"] == [{"x": 1}]
+    assert client.get("/api/analyses/missing").status_code == 404
+    assert client.get("/api/analyses/..%2Fsecret").status_code == 404

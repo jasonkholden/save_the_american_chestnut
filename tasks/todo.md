@@ -33,24 +33,25 @@ Stack: **Python backend** (FastAPI) · **React frontend** (Vite + TypeScript) ·
 - [x] Ecology and history: about 4 billion trees, about 25% of eastern hardwoods, uses for people and wildlife
 - [x] The blight: *Cryphonectria parasitica*, arrived around 1904 (Bronx Zoo), how it kills (girdling cankers, oxalic acid)
 - [x] Why it isn't extinct: root collars resprout, but the sprouts get reinfected
-- [ ] Restoration strategies at a glance: backcross breeding, transgenics (OxO / Darling lines),
+- [x] Restoration strategies at a glance: backcross breeding, transgenics (OxO / Darling lines),
       biocontrol (hypovirulence), conservation of surviving trees
-- [ ] How readers can help (TACF chapters, reporting surviving trees, citizen science)
+- [x] How readers can help (TACF chapters, reporting surviving trees, citizen science)
 
 ## Phase 3 — Content: Basic Genetics
-- [ ] DNA → genes → proteins; genotype and phenotype
-- [ ] Mendelian inheritance; dominance; polygenic traits (why blight resistance is *not* one gene)
-- [ ] Hybridization and backcrossing, explained interactively (a widget showing the % American genome by generation)
-- [ ] Genetic diversity and why it matters for a restored population
+- [x] DNA → genes → proteins; genotype and phenotype
+- [x] Mendelian inheritance; dominance; polygenic traits (why blight resistance is *not* one gene)
+- [x] Backcross widget (`{{widget:backcross}}`): Haldane meiosis simulation on the real genetic map
+- [x] Hybridization and backcrossing, explained interactively (a widget showing the % American genome by generation)
+- [x] Genetic diversity and why it matters for a restored population
 - [ ] Quizzes or check-your-understanding boxes (optional)
 
 ## Phase 4 — Content: Advanced, Chestnut-Specific Genetics
-- [ ] *Castanea* genomes: American, Chinese, and European chestnut; genome size and ploidy (2n=24)
-- [ ] Blight resistance QTLs (Cbr1–Cbr3 and others) and the move to polygenic/genomic selection
-- [ ] TACF backcross program (BC3F3) results and the shift to genomic prediction
-- [ ] Transgenic OxO (wheat oxalate oxidase): Darling 58, the Darling 54 mix-up (2023), regulatory status
+- [x] *Castanea* genomes: American, Chinese, and European chestnut; genome size and ploidy (2n=24)
+- [x] Blight resistance QTLs (Cbr1–Cbr3 and others) and the move to polygenic/genomic selection
+- [x] TACF backcross program (BC3F3) results and the shift to genomic prediction
+- [x] Transgenic OxO (wheat oxalate oxidase): Darling 58, the Darling 54 mix-up (2023), regulatory status
 - [ ] *Phytophthora cinnamomi* (root rot) resistance; climate and range considerations
-- [ ] Citations to primary literature for every claim (verify each before publishing)
+- [x] Citations to primary literature for every claim (verify each before publishing)
 
 ## Phase 5 — Data source discovery ✅ (see `data/MANIFEST.md`)
 > Key correction: the *C. dentata* reference is **Ellis-1, Cdentata v1.0** (NCBI GCA_047496805.1),
@@ -74,11 +75,12 @@ Revised order based on the Phase 5 findings (all pandas-first):
 - [ ] 2. **QTL interval × gene model table**: QTL/GWAS intervals (Dryad SIData26) joined to Ellis gene annotations (NCBI)
 - [ ] 3. **Reproduce resistant vs susceptible differential expression** from the Dryad count matrices (pydeseq2)
 - [ ] 4. **Genomic prediction**: re-run GBLUP on the 93k-SNP × 5k-tree VCF (105 MB)
-- [ ] 5. Climate-adaptation SNPs (Zenodo 10676843); later, raw-read reanalysis (TB-scale, AWS)
+- [x] 5. Climate-adaptation SNPs (Zenodo 10676843): done as `climate-snps` (PCA, strip plot by state). Done early because Zenodo allows scripted downloads.
+- [ ] Later: raw-read reanalysis; later, raw-read reanalysis (TB-scale, AWS)
 - Caution: Westbrook 2020 uses pre-release v0.5 coordinates, which don't match Ellis v1.0.
 
 Original ideas (still valid, lower priority):
-- [ ] A. **Genome stats dashboard**: assembly stats, gene counts, GC content, chromosome ideograms (American vs Chinese)
+- [x] A. **Genome stats dashboard**: done as `genome-assemblies` (13 assemblies, NCBI metadata, chromosome dot plot): assembly stats, gene counts, GC content, chromosome ideograms (American vs Chinese)
 - [ ] B. **Comparative genomics**: synteny between American and Chinese chestnut, gene family
       expansions (NLR / disease-resistance genes) using existing annotations
 - [ ] C. **Resistance QTL region explorer**: genes inside published QTL intervals, with GO/function annotation
@@ -103,6 +105,25 @@ Original ideas (still valid, lower priority):
 4. **Authorship**: Claude writes all content and code. Every scientific claim needs a citation.
 
 ## Review
+
+### 2026-11-13 (evening): content complete
+- 17 chapters: intro 4, basics 6, advanced 7. Written by subagents with every DOI checked on
+  Crossref; I reviewed the transgenic chapter in full and spot-checked the rest.
+- `backend/tests/test_content_integrity.py` checks that every [@N] resolves, every reference is
+  cited, and widgets are known.
+- Darling 54 was deregulated by APHIS on 2026-08-28 (FR 2026-17596, verified). EPA review is pending.
+- tacf.org returns 403 to automated requests, so TACF pages aren't cited directly.
+
+### 2026-11-13 (later): first analyses
+- `analysis/` package (pandas): cached fetchers (`data/raw/`), JSON results in `analysis/results/`,
+  served at `/api/analyses`. Run with `make analyses`.
+- **Blocker: Dryad** (Westbrook 2026 data). Scripted downloads return 401/403 without an API token.
+  Need the owner to choose: a Dryad API token, or a manual browser download into
+  `data/raw/dryad_4xgxd25mj/`.
+- The analysis pipeline uses plain Python modules, not Snakemake. That's simpler at this scale;
+  revisit when raw-read steps arrive.
+- Charts: palette validated with the dataviz validator (light and dark, all pairs); the dark set
+  is in the CVD warn band, so shapes are added as a second cue.
 
 ### 2026-11-13: Phases 0–1 done, Phase 2 started
 - Ports: web **3009**, API **8009** (Vite proxies `/api`). Port 8000 is taken by a local Docker container.

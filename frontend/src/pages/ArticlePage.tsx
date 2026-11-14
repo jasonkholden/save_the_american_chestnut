@@ -5,6 +5,16 @@ import { api } from '../api'
 import { isCitationHref, linkCitations } from '../citations'
 import { ErrorMessage, Loading } from '../components/Status'
 import { useFetch } from '../useFetch'
+import { splitWidgets, WIDGETS } from '../widgets'
+
+const markdownComponents = {
+  a: ({ href, children }: { href?: string; children?: React.ReactNode }) =>
+    isCitationHref(href) ? (
+      <sup className="cite"><a href={href}>{children}</a></sup>
+    ) : (
+      <a href={href}>{children}</a>
+    ),
+}
 
 export default function ArticlePage() {
   const { track = '', slug = '' } = useParams()
@@ -18,19 +28,17 @@ export default function ArticlePage() {
       <h1>{p.title}</h1>
       {p.summary && <p className="lede">{p.summary}</p>}
       <div className="prose">
-        <Markdown
-          remarkPlugins={[remarkGfm]}
-          components={{
-            a: ({ href, children }) =>
-              isCitationHref(href) ? (
-                <sup className="cite"><a href={href}>{children}</a></sup>
-              ) : (
-                <a href={href}>{children}</a>
-              ),
-          }}
-        >
-          {linkCitations(p.body)}
-        </Markdown>
+        {splitWidgets(p.body).map((chunk, i) => {
+          if (i % 2 === 1) {
+            const Widget = WIDGETS[chunk]
+            return Widget ? <Widget key={i} /> : null
+          }
+          return (
+            <Markdown key={i} remarkPlugins={[remarkGfm]} components={markdownComponents}>
+              {linkCitations(chunk)}
+            </Markdown>
+          )
+        })}
       </div>
       {p.references.length > 0 && (
         <section className="refs" aria-labelledby="refs-heading">

@@ -1,0 +1,21 @@
+[project]
+name = "chestnut-analysis"
+version = "0.1.0"
+description = "Reproducible analyses of public chestnut genomic data"
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "pyarrow>=15"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+chestnut-analysis = "chestnut_analysis.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["chestnut_analysis*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
