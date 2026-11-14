@@ -15,7 +15,7 @@ import pandas as pd
 
 from .fetch import fetch
 from .paths import RAW_DIR
-from .results import write_result
+from .results import AUTO, write_result
 from .vcf import pca, read_vcf, standardize
 
 ZENODO = "https://zenodo.org/api/records/10676843/files/{name}/content"
@@ -153,4 +153,7 @@ def run(refresh: bool = False) -> dict:
         ],
         tables={"trees": trees.drop(columns=["sample"]), "regions": regions, "states": states,
                 "variance": pcs, "input": info},
+        source=__file__,
+        inputs=[{"name": "Sandercock et al. 2024 climate SNP VCF (Zenodo 10676843)", "file": VCF_NAME,
+                 "how": AUTO}],
     )

@@ -72,9 +72,9 @@ Find each candidate, confirm it, and record URL, license, size, and format in `d
 ## Phase 6 — Genomic analysis (start small, then grow)
 Revised order based on the Phase 5 findings (all pandas-first):
 - [x] 1. **Phenotype × ancestry exploration**: done as `resistance-tradeoff` (SIData28 breeding values vs ancestry): canker and blight phenotypes for about 5,500 trees (Dryad, ~3 MB)
-- [ ] 2. **QTL interval × gene model table**: QTL/GWAS intervals (Dryad SIData26) joined to Ellis gene annotations (NCBI)
-- [ ] 3. **Reproduce resistant vs susceptible differential expression** from the Dryad count matrices (pydeseq2)
-- [ ] 4. **Genomic prediction**: re-run GBLUP on the 93k-SNP × 5k-tree VCF (105 MB)
+- [ ] 2. **QTL interval × gene model table**: blocked on gene function annotation (NCBI Ellis annotation is all 'hypothetical protein'; installing DIAMOND via brew was denied; ask the owner): QTL/GWAS intervals (Dryad SIData26) joined to Ellis gene annotations (NCBI)
+- [x] 3. **Reproduce resistant vs susceptible differential expression**: done as `blight-response` (PyDESeq2; r = 0.95–0.99 vs authors) from the Dryad count matrices (pydeseq2)
+- [x] 4. **Genomic prediction**: done as `genomic-prediction` (h² 0.41; CV r 0.56 random / 0.51 by family; r 0.97 vs published): re-run GBLUP on the 93k-SNP × 5k-tree VCF (105 MB)
 - [x] 5. Climate-adaptation SNPs (Zenodo 10676843): done as `climate-snps` (PCA, strip plot by state). Done early because Zenodo allows scripted downloads.
 - [ ] Later: raw-read reanalysis; later, raw-read reanalysis (TB-scale, AWS)
 - Caution: Westbrook 2020 uses pre-release v0.5 coordinates, which don't match Ellis v1.0.

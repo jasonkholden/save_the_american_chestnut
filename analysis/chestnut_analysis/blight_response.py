@@ -15,7 +15,7 @@ import pandas as pd
 
 from . import dryad
 from .paths import RAW_DIR
-from .results import write_result
+from .results import DRYAD, write_result
 
 META = "SIData13.chestnut.rnaseq.metadata.v2.txt"
 COUNTS = {"dentata": "SIData14.dentata.blight.rnaseq.count.matrix.txt",
@@ -158,6 +158,9 @@ def run(refresh: bool = False) -> dict:
              "url": "https://doi.org/10.1186/s13059-014-0550-8"},
         ],
         tables={"summary": summary, "authors_check": checks, "top_up": pd.DataFrame(top)},
+        source=__file__,
+        inputs=[{"name": "RNA-seq metadata, counts and the authors' contrasts",
+                 "file": ", ".join([META, *COUNTS.values(), AUTHORS]), "how": DRYAD}],
     )
 
 

@@ -10,6 +10,7 @@ const TrackPage = lazy(() => import('./pages/TrackPage'))
 const ArticlePage = lazy(() => import('./pages/ArticlePage'))
 const ResearchPage = lazy(() => import('./pages/ResearchPage'))
 const AnalysisPage = lazy(() => import('./pages/AnalysisPage'))
+const CodePage = lazy(() => import('./pages/CodePage'))
 
 const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>
 
@@ -22,6 +23,7 @@ const router = createBrowserRouter([
       { path: '/learn/:track/:slug', element: page(<ArticlePage />) },
       { path: '/research', element: page(<ResearchPage />) },
       { path: '/research/:id', element: page(<AnalysisPage />) },
+      { path: '/code/*', element: page(<CodePage />) },
       { path: '*', element: <ErrorMessage error={new NotFoundError()} /> },
     ],
   },

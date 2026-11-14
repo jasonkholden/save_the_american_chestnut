@@ -9,7 +9,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from . import ncbi
-from .results import write_result
+from .results import AUTO, write_result
 
 
 @dataclass(frozen=True)
@@ -184,4 +184,7 @@ def run(refresh: bool = False) -> dict:
                  for a in ASSEMBLIES],
         tables={"assemblies": table, "chromosomes": chroms,
                 "chromosome_length_ratio": rel.reset_index()},
+        source=__file__,
+        inputs=[{"name": "NCBI Datasets assembly and chromosome reports", "file": "13 accessions",
+                 "how": AUTO}],
     )

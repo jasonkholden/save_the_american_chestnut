@@ -4,6 +4,7 @@ import { api, type Analysis } from '../api'
 import ChromosomeDotPlot, { type ChromRow, type PlotSeries } from '../components/ChromosomeDotPlot'
 import DataTable, { type Column } from '../components/DataTable'
 import StripPlot, { type StripGroup } from '../components/StripPlot'
+import RunItYourself from '../components/RunItYourself'
 import ResponseBars, { type ResponseRow } from '../components/ResponseBars'
 import TradeoffPlot, { type Band, type TradeoffPoint } from '../components/TradeoffPlot'
 import { ErrorMessage, Loading } from '../components/Status'
@@ -204,7 +205,37 @@ function BlightResponse({ a }: { a: Analysis }) {
   )
 }
 
+function GenomicPrediction({ a }: { a: Analysis }) {
+  return (
+    <>
+      <h2>Model summary</h2>
+      <DataTable rows={a.tables.stats} columns={[
+        { key: 'trees_genotyped', label: 'Trees genotyped', numeric: true, format: num(0) },
+        { key: 'snps_used', label: 'SNPs used', numeric: true, format: num(0) },
+        { key: 'trees_phenotyped', label: 'Trees with phenotype', numeric: true, format: num(0) },
+        { key: 'families', label: 'Maternal families', numeric: true, format: num(0) },
+        { key: 'h2', label: 'Heritability', numeric: true, format: num(2) },
+        { key: 'r_with_authors', label: 'r with published', numeric: true, format: num(2) },
+      ]} />
+      <h2>Cross-validation</h2>
+      <p>
+        Each fold leaves out a fifth of the trees, fits the model to the rest, and predicts the
+        left-out trees. Holding out whole families is the harder, more realistic test.
+      </p>
+      <DataTable rows={a.tables.cv} columns={[
+        { key: 'scheme', label: 'Held out', nowrap: true },
+        { key: 'fold', label: 'Fold', numeric: true },
+        { key: 'n_test', label: 'Test trees', numeric: true, format: num(0) },
+        { key: 'h2_train', label: 'Heritability (training)', numeric: true, format: num(2) },
+        { key: 'predictive_ability', label: 'Predictive ability (r)', numeric: true, format: num(2) },
+        { key: 'accuracy', label: 'Accuracy', numeric: true, format: num(2) },
+      ]} />
+    </>
+  )
+}
+
 const VIEWS: Record<string, (props: { a: Analysis }) => React.ReactNode> = {
+  'genomic-prediction': GenomicPrediction,
   'blight-response': BlightResponse,
   'resistance-tradeoff': ResistanceTradeoff,
   'genome-assemblies': GenomeAssemblies,
@@ -231,10 +262,9 @@ export default function AnalysisPage() {
       <section className="method" aria-labelledby="method">
         <h2 id="method">Method</h2>
         <Markdown>{a.method}</Markdown>
-        <p className="meta">
-          Generated {a.generated} by <code>python -m chestnut_analysis {a.id}</code>.
-        </p>
+        <p className="meta">Generated {a.generated}.</p>
       </section>
+      {a.reproduce && <RunItYourself r={a.reproduce} />}
       <section className="refs" aria-labelledby="sources">
         <h2 id="sources">Data sources</h2>
         <ul>{a.sources.map((s) => <li key={s.url}><a href={s.url}>{s.name}</a></li>)}</ul>

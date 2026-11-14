@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 
 from . import dryad
-from .results import write_result
+from .results import DRYAD, write_result
 
 FILE = "SIData28.tacf.blight.root.rot.height.blups.inoculated.11.1.2025.txt"
 PURE = {"dentata", "mollissima", "LSA"}  # parents and wild survivors, not hybrids
@@ -130,4 +130,6 @@ def run(refresh: bool = False) -> dict:
         ],
         tables={"bands": bands, "generations": gens,
                 "points": points.sample(frac=1, random_state=rng.integers(1 << 31))},
+        source=__file__,
+        inputs=[{"name": "Westbrook et al. 2026 breeding values", "file": FILE, "how": DRYAD}],
     )

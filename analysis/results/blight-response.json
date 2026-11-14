@@ -436,5 +436,36 @@
     "base_mean": 78.4
    }
   ]
+ },
+ "reproduce": {
+  "source": "analysis/chestnut_analysis/blight_response.py",
+  "tests": "analysis/tests/test_blight_response.py",
+  "command": "python -m chestnut_analysis blight-response",
+  "steps": [
+   {
+    "text": "Set up the Python environment (once), from the project root",
+    "code": "make setup"
+   },
+   {
+    "text": "Run this analysis",
+    "code": "cd analysis && ../.venv/bin/python -m chestnut_analysis blight-response"
+   },
+   {
+    "text": "Run its tests",
+    "code": "cd analysis && ../.venv/bin/pytest tests/test_blight_response.py"
+   },
+   {
+    "text": "Rerun every analysis",
+    "code": "make analyses"
+   }
+  ],
+  "inputs": [
+   {
+    "name": "RNA-seq metadata, counts and the authors' contrasts",
+    "file": "SIData13.chestnut.rnaseq.metadata.v2.txt, SIData14.dentata.blight.rnaseq.count.matrix.txt, SIData15.mollissima.blight.rnaseq.count.matrix.txt, SIData16.blight.rnaseq.within.between.species.allele.contrasts.3d.10d.txt",
+    "how": "Dryad blocks scripted downloads. Download the dataset zip from [doi:10.5061/dryad.4xgxd25mj](https://doi.org/10.5061/dryad.4xgxd25mj) into `data/raw/` (it is extracted automatically), or set `DRYAD_TOKEN` to a Dryad API token."
+   }
+  ],
+  "output": "analysis/results/blight-response.json"
  }
 }

@@ -266,3 +266,29 @@ main { padding: 0 var(--gutter) 64px; }
 .swatch--up { background: var(--series-2); }
 .swatch--down { background: var(--series-3); }
 .dotplot .axis-zero { stroke: var(--spruce); stroke-width: 1.5; }
+
+/* Run it yourself */
+.run { max-width: var(--measure); margin-top: 48px; padding-top: 8px; border-top: 1px solid var(--ghost); }
+.run__steps { padding-left: 1.3em; font-family: var(--sans); }
+.run__steps li { margin-bottom: 12px; }
+.run pre, .code {
+  margin: 6px 0 0; padding: 10px 12px; overflow-x: auto; border-radius: 4px;
+  background: var(--lichen-deep); font: 0.85rem/1.5 ui-monospace, 'SF Mono', Menlo, monospace;
+}
+.run pre code, .code code { background: none; padding: 0; overflow-wrap: normal; }
+.run__inputs { list-style: none; padding: 0; }
+.run__inputs li { margin-bottom: 16px; }
+.run__inputs p { margin: 6px 0 0; font-size: 0.95rem; }
+.run__files { list-style: none; padding: 0; margin: 4px 0 0; font-size: 0.85rem; }
+
+/* Source viewer */
+.code-page { max-width: 1100px; padding-top: 32px; }
+.code-page__title { font-size: 1.3rem; }
+.code-page__title code { background: none; padding: 0; }
+.code { font-size: 0.82rem; }
+.code__line { display: block; white-space: pre; }
+.code__line:target { background: color-mix(in srgb, var(--burr) 25%, transparent); }
+.code__num {
+  display: inline-block; width: 3.5em; margin-right: 1em; text-align: right;
+  color: var(--spruce-soft); text-decoration: none; user-select: none;
+}

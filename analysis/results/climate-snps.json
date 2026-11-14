@@ -4893,5 +4893,36 @@
     "chromosomes": 12
    }
   ]
+ },
+ "reproduce": {
+  "source": "analysis/chestnut_analysis/climate_snps.py",
+  "tests": "analysis/tests/test_climate_snps.py",
+  "command": "python -m chestnut_analysis climate-snps",
+  "steps": [
+   {
+    "text": "Set up the Python environment (once), from the project root",
+    "code": "make setup"
+   },
+   {
+    "text": "Run this analysis",
+    "code": "cd analysis && ../.venv/bin/python -m chestnut_analysis climate-snps"
+   },
+   {
+    "text": "Run its tests",
+    "code": "cd analysis && ../.venv/bin/pytest tests/test_climate_snps.py"
+   },
+   {
+    "text": "Rerun every analysis",
+    "code": "make analyses"
+   }
+  ],
+  "inputs": [
+   {
+    "name": "Sandercock et al. 2024 climate SNP VCF (Zenodo 10676843)",
+    "file": "wild_american_chestnut_18483_climate_associated_SNPs.vcf.gz",
+    "how": "Downloaded automatically on first run and cached in data/raw/."
+   }
+  ],
+  "output": "analysis/results/climate-snps.json"
  }
 }

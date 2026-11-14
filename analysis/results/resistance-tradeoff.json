@@ -16594,5 +16594,36 @@
     "generation": "BC3F2"
    }
   ]
+ },
+ "reproduce": {
+  "source": "analysis/chestnut_analysis/resistance_tradeoff.py",
+  "tests": "analysis/tests/test_resistance_tradeoff.py",
+  "command": "python -m chestnut_analysis resistance-tradeoff",
+  "steps": [
+   {
+    "text": "Set up the Python environment (once), from the project root",
+    "code": "make setup"
+   },
+   {
+    "text": "Run this analysis",
+    "code": "cd analysis && ../.venv/bin/python -m chestnut_analysis resistance-tradeoff"
+   },
+   {
+    "text": "Run its tests",
+    "code": "cd analysis && ../.venv/bin/pytest tests/test_resistance_tradeoff.py"
+   },
+   {
+    "text": "Rerun every analysis",
+    "code": "make analyses"
+   }
+  ],
+  "inputs": [
+   {
+    "name": "Westbrook et al. 2026 breeding values",
+    "file": "SIData28.tacf.blight.root.rot.height.blups.inoculated.11.1.2025.txt",
+    "how": "Dryad blocks scripted downloads. Download the dataset zip from [doi:10.5061/dryad.4xgxd25mj](https://doi.org/10.5061/dryad.4xgxd25mj) into `data/raw/` (it is extracted automatically), or set `DRYAD_TOKEN` to a Dryad API token."
+   }
+  ],
+  "output": "analysis/results/resistance-tradeoff.json"
  }
 }

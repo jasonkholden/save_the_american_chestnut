@@ -840,5 +840,36 @@
     "Nanking hap1": 1.022
    }
   ]
+ },
+ "reproduce": {
+  "source": "analysis/chestnut_analysis/assemblies.py",
+  "tests": "analysis/tests/test_assemblies.py",
+  "command": "python -m chestnut_analysis genome-assemblies",
+  "steps": [
+   {
+    "text": "Set up the Python environment (once), from the project root",
+    "code": "make setup"
+   },
+   {
+    "text": "Run this analysis",
+    "code": "cd analysis && ../.venv/bin/python -m chestnut_analysis genome-assemblies"
+   },
+   {
+    "text": "Run its tests",
+    "code": "cd analysis && ../.venv/bin/pytest tests/test_assemblies.py"
+   },
+   {
+    "text": "Rerun every analysis",
+    "code": "make analyses"
+   }
+  ],
+  "inputs": [
+   {
+    "name": "NCBI Datasets assembly and chromosome reports",
+    "file": "13 accessions",
+    "how": "Downloaded automatically on first run and cached in data/raw/."
+   }
+  ],
+  "output": "analysis/results/genome-assemblies.json"
  }
 }

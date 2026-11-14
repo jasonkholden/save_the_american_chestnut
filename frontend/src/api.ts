@@ -45,7 +45,17 @@ export interface AnalysisSummary {
   generated: string
 }
 
+export interface Reproduce {
+  source: string
+  tests: string | null
+  command: string
+  steps: { text: string; code: string }[]
+  inputs: { name: string; file: string; how: string }[]
+  output: string
+}
+
 export interface Analysis extends AnalysisSummary {
+  reproduce?: Reproduce
   method: string
   findings: string[]
   sources: { name: string; url: string }[]
@@ -68,5 +78,6 @@ export const api = {
     getJson<Page>(`/api/pages/${encodeURIComponent(track)}/${encodeURIComponent(slug)}`),
   datasets: () => getJson<Dataset[]>('/api/datasets'),
   analyses: () => getJson<AnalysisSummary[]>('/api/analyses'),
+  source: (path: string) => getJson<{ path: string; text: string }>(`/api/source/${path.split('/').map(encodeURIComponent).join('/')}`),
   analysis: (id: string) => getJson<Analysis>(`/api/analyses/${encodeURIComponent(id)}`),
 }
