@@ -38,3 +38,13 @@ A claim that needs a source.[@1] A claim backed by two.[@1,2]
 ```
 
 `[@N]` points to the Nth entry in `references`. Every factual claim should carry one.
+
+## License
+
+| Part | License |
+|---|---|
+| Code (`backend/`, `frontend/`, `analysis/` code, build scripts) | [MIT](LICENSE) |
+| Content (`content/`, `docs/`, `analysis/results/`) | [CC BY 4.0](LICENSE-content) |
+
+Third-party datasets keep their original licenses (see `LICENSE-content` and `data/MANIFEST.md`).
+They are downloaded into `data/raw/` and are not redistributed with this repository.

@@ -1,0 +1,24 @@
+Copyright (c) 2026 Jason Holden
+
+The written and generated content in this repository is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+This covers:
+  content/              Educational chapters for the website
+  docs/                 Quick-reference sheets (LaTeX sources and PDFs) and other documents
+  analysis/results/     Published analysis results
+
+You are free to share and adapt this material for any purpose, including
+commercially, as long as you give appropriate credit, link to the license, and
+indicate if changes were made. Suggested credit: "American Chestnut Project,
+Jason Holden, CC BY 4.0".
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:           https://creativecommons.org/licenses/by/4.0/
+
+Third-party data is not covered by this license. Datasets downloaded into data/raw/
+(not distributed with this repository) remain under their original terms, for
+example CC0 (Dryad, doi:10.5061/dryad.4xgxd25mj), CC BY 4.0 (Zenodo,
+doi:10.5281/zenodo.10676843) and NCBI's public-data terms. Results derived from
+CC BY sources keep the attribution recorded in each result's "sources" field.
+Quoted material and cited works belong to their respective authors.
