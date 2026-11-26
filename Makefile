@@ -1,7 +1,7 @@
 # Ports: frontend 3009, API 8009 (Vite proxies /api to the API).
 PY := .venv/bin/python
 
-.PHONY: setup api web test lint analyses
+.PHONY: setup api web test lint analyses refs
 
 setup:
 	python3.11 -m venv .venv
@@ -26,3 +26,7 @@ test:
 lint:
 	.venv/bin/ruff check backend analysis
 	cd frontend && npm run lint
+
+# Quick-reference PDFs (docs/reference/pdf/). Needs lualatex; uses system python3, not the venv.
+refs:
+	python3 docs/reference/build.py

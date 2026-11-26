@@ -15,3 +15,6 @@ data/*
 *.swp
 *.swo
 *~
+
+# LaTeX build artifacts (PDFs in docs/reference/pdf/ are committed)
+docs/reference/generated/

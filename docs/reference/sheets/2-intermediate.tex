@@ -1,0 +1,192 @@
+\documentclass[10pt]{article}
+\usepackage{chestnutref}
+\input{numbers}
+\sheet{2}{Intermediate}{Genomes, sequencing and the files they produce}
+\begin{document}
+\maketitleblock
+\begin{multicols}{2}
+
+\section{How DNA is read}
+A \term{sequencer} reads millions of DNA fragments (\term{reads}). Software then assembles them
+into a genome or lines them up against one.
+\begin{reftable}{lL}
+\hd{Technology} & \hd{What it gives you} \\ \midrule
+Illumina (short reads) & Pairs of 150\,bp reads, about 0.1\% error, cheap per base. Used for
+  resequencing, GBS and RNA-seq \\
+PacBio HiFi & 15--20\,kb reads above 99.9\% accuracy. Ideal for assembling genomes \\
+Oxford Nanopore & 10\,kb to over 100\,kb reads; spans repeats \\
+Hi-C & Links distant DNA in the nucleus; orders contigs into chromosomes \\
+\end{reftable}
+\begin{itemize}
+\item \term{Paired-end}: both ends of one fragment are read, so their spacing is known.
+\item \term{Coverage} (\term{depth}): how many reads cover each base on average.
+  $\text{coverage} = \frac{\text{reads} \times \text{read length}}{\text{genome size}}$.
+  30$\times$ of a 700\,Mb genome is 21\,Gb of reads.
+\item \term{Quality score}: $Q = -10\log_{10} P_{\text{error}}$. Q20 = 1 error in 100;
+  \textbf{Q30 = 1 in 1,000}; Q40 = 1 in 10,000.
+\end{itemize}
+
+\section{Reference genomes}
+\begin{itemize}
+\item \term{Assembly} pieces reads into \term{contigs} (gap-free sequence), contigs into
+  \term{scaffolds} (gaps filled with \texttt{N}), scaffolds into chromosomes.
+\item \term{N50}: half of the assembly is in pieces at least this long. Bigger is better.
+  \term{L50}: how many pieces that takes.
+\item \term{Chromosome-level}: the main sequences are whole chromosomes.
+  \term{Haplotype-resolved}: each parent's copy assembled separately (\file{hap1}, \file{hap2}).
+\item \term{BUSCO}: share of near-universal genes found complete; a completeness check.
+\item \term{Annotation}: where the genes are (\term{gene models}) and what they do (\term{functional
+  annotation}). Stored as GFF3.
+\end{itemize}
+\begin{reftable}{lrrl}
+\hd{Assembly} & \hd{Size} & \hd{Contig N50} & \hd{Note} \\ \midrule
+Ellis-1 (\spp{C.\ dentata}) & \numEllisMb\,Mb & \numEllisNfifty\,Mb & Our reference \\
+Mahogany hap1 (\spp{C.\ moll.}) & 720\,Mb & 50\,Mb & Resistance donor \\
+Vanuxem (\spp{C.\ moll.}, 2014) & 725\,Mb & 0.1\,Mb & Early short-read draft \\
+\end{reftable}
+
+\subsection{Gene IDs}
+\file{Caden.04G062600.1} = \spp{Castanea dentata}, chromosome 04, gene 062600, transcript 1.
+\file{CmMahoganyH1.01G000100} is the same scheme for Mahogany hap1. NCBI gives the same Ellis gene
+a \term{locus tag}, \file{ACB092_04G062600}. A trailing \file{.v1.1} is the annotation version.
+
+\section{Coordinates: the classic trap}
+\begin{reftable}{lL}
+\hd{System} & \hd{Used by} \\ \midrule
+1-based, closed $[s, e]$ & VCF, GFF3, SAM, genome browsers \\
+0-based, half-open $[s, e)$ & BED, Python slices, most APIs \\
+\end{reftable}
+The first 10 bases are start 1, end 10 in GFF, and start 0, end 10 in BED. Convert with
+$\text{BED start} = \text{GFF start} - 1$; the end is unchanged.
+\begin{watchout}
+\begin{itemize}
+\item \textbf{Assembly versions}: positions only mean something for one assembly version. Data
+  on the pre-release \spp{C.\ dentata} v0.5 does not line up with Ellis-1 v1.0.
+\item \textbf{Chromosome names} differ by source: \file{1}, \file{Chr01}, \file{CM104956.1}.
+  Normalise before joining.
+\item \textbf{Organelles}: chloroplast (\file{Pltd}) and mitochondrial sequences ride along
+  with the chromosomes. Filter them out.
+\item \textbf{PLINK} \file{.bed} files are binary genotypes, not BED intervals.
+\end{itemize}
+\end{watchout}
+
+\section{File formats}
+\begin{reftable}{lL}
+\hd{Format} & \hd{Holds} \\ \midrule
+FASTA & Sequences: a \texttt{>name} line, then bases or amino acids \\
+FASTQ & Reads: 4 lines each (name, bases, \texttt{+}, quality characters) \\
+SAM / BAM / CRAM & Reads aligned to a reference (text / binary / compressed) \\
+VCF / BCF & Variants and every sample's genotype (text / binary) \\
+GFF3 / GTF & Gene models: gene, mRNA, exon, CDS features \\
+BED & Intervals: chrom, start, end, plus optional columns \\
+Count matrix & Genes $\times$ samples table of RNA-seq read counts \\
+\end{reftable}
+Most big files are \term{bgzip}-compressed (\file{.gz}) with an index (\file{.tbi}, \file{.csi},
+\file{.bai}, \file{.fai}) for fast lookup by position.
+
+\subsection{Reading a VCF line}
+\begin{code}
+#CHROM POS    ID REF ALT QUAL FILTER INFO          FORMAT tree1 tree2
+Chr01  70926  .  T   C   .    PASS   AC=1151;AN=10006 GT  0|1   0|0
+\end{code}
+\begin{itemize}
+\item \texttt{REF}/\texttt{ALT}: the reference and alternate alleles at this position.
+\item \texttt{GT}: \texttt{0}\,=\,REF, \texttt{1}\,=\,ALT. \texttt{0/1} is unphased,
+  \texttt{0|1} is \term{phased} (we know which chromosome copy carries which allele),
+  \texttt{./.} is missing.
+\item \term{Dosage}: count of ALT alleles, 0, 1 or 2. Genotype matrices for analysis are
+  usually dosages.
+\item \texttt{INFO} holds per-site values: \texttt{AF} allele frequency, \texttt{DR2} imputation
+  quality, \texttt{AC}/\texttt{AN} allele counts.
+\end{itemize}
+
+\section{Genotyping strategies}
+\begin{reftable}{lL}
+\hd{Method} & \hd{Trade-off} \\ \midrule
+Whole-genome resequencing & Every variant; costly per sample (\eg wild trees) \\
+GBS / RADseq & Cuts DNA with a restriction enzyme and reads only near cut sites. Cheap for
+  thousands of trees; misses most of the genome \\
+SNP array & Fixed panel; cheap and consistent; only known SNPs \\
+\end{reftable}
+\begin{itemize}
+\item \term{Imputation} (\eg Beagle) fills in missing genotypes using linkage with nearby SNPs
+  in related samples. Imputed data is complete but not error-free.
+\item Common \term{filters}: call rate (\eg less than 20\% missing), \term{minor allele
+  frequency} (MAF; \eg at least 1\%), depth, quality.
+\end{itemize}
+
+\section{RNA-seq: measuring gene activity}
+\begin{enumerate}
+\item Extract RNA from a tissue (\eg inoculated stem), sequence it.
+\item Align or pseudo-align reads to genes (STAR, HISAT2, salmon).
+\item Count reads per gene: the \term{count matrix}.
+\item Normalise for \term{library size}: CPM (per million reads); TPM also corrects for gene
+  length; DESeq2 \term{size factors} for statistics.
+\item Compare conditions with \term{biological replicates} (different trees or stems), not just
+  repeated measurements.
+\end{enumerate}
+
+\section{Where data lives}
+\begin{reftable}{lL}
+\hd{Identifier} & \hd{What it is} \\ \midrule
+\texttt{GCA\_}\,/\,\texttt{GCF\_} & NCBI assembly: GenBank (as submitted) / RefSeq (NCBI-curated) \\
+\texttt{PRJNA}\ldots & BioProject: one study, grouping all its data \\
+\texttt{SAMN}\ldots & BioSample: one physical sample (a tree) \\
+\texttt{SRR}\,/\,\texttt{SRX}\,/\,\texttt{SRP} & SRA run / experiment / study of raw reads
+  (\texttt{ERR}, \texttt{DRR} in Europe and Japan) \\
+\texttt{doi:10.5061/dryad.}\ldots & Dryad dataset: supplementary tables and files \\
+\texttt{doi:10.5281/zenodo.}\ldots & Zenodo record \\
+\end{reftable}
+Also: \term{Phytozome} and \term{MycoCosm} (JGI; plant and fungal genomes, login required),
+\term{TreeGenes} (forest trees), \term{Castanea Genome Database}.
+
+\section{Tools worth recognising}
+\begin{reftable}{lL}
+\hd{Tool} & \hd{Job} \\ \midrule
+samtools, bcftools & View, filter and index BAM and VCF \\
+bedtools & Interval arithmetic: overlaps, nearest gene \\
+BWA-MEM2, minimap2 & Align short / long reads to a reference \\
+GATK, DeepVariant & Call variants from aligned reads \\
+Beagle & Phase and impute genotypes \\
+PLINK & Genotype QC, filtering, association tests \\
+DIAMOND, BLAST & Find similar protein or DNA sequences \\
+\end{reftable}
+
+\subsection{pandas starter recipes}
+\begin{code}
+# VCF -> dosage matrix (small files; GT-only)
+import io, pandas as pd
+lines = [l for l in open(p) if not l.startswith("##")]
+v = pd.read_csv(io.StringIO("".join(lines)), sep="\t")
+gt = v.iloc[:, 9:]
+code = {"0/0":0,"0|0":0,"0/1":1,"1/0":1,"0|1":1,
+        "1|0":1,"1/1":2,"1|1":2}
+dos = gt.apply(lambda c: c.map(code))  # NaN = missing
+
+# GFF3 genes -> table with IDs
+g = pd.read_csv(gff, sep="\t", comment="#", header=None,
+    names="seq src type start end score strand phase attr".split())
+genes = g[g.type == "gene"].assign(
+    id=lambda d: d.attr.str.extract(r"ID=([^;]+)"))
+
+# Genes overlapping an interval (1-based, inclusive)
+hit = genes[(genes.seq == "Chr05") &
+            (genes.end >= 3_212_873) & (genes.start <= 9_695_014)]
+
+# Counts per million
+cpm = counts / counts.sum() * 1e6
+\end{code}
+
+\begin{inproject}
+\begin{itemize}
+\item Fast phased-VCF reader: \file{analysis/chestnut_analysis/gblup.py} (\numSnps\ SNPs
+  $\times$ \numTreesGeno\ trees in seconds).
+\item NCBI fetchers: \file{ncbi.py}; Dryad access: \file{dryad.py}.
+\item Catalog of every dataset, with accessions: \file{data/MANIFEST.md}.
+\item Real ID traps we hit: \file{JPUY_1}/\file{JPUY_2} flow-cell libraries merged as
+  \file{JPUY}; the authors' 10-day table used \file{...v1.1.1}.
+\end{itemize}
+\end{inproject}
+
+\end{multicols}
+\end{document}

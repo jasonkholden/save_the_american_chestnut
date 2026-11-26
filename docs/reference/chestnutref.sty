@@ -1,0 +1,113 @@
+% Shared styling for the American Chestnut Project quick-reference sheets.
+% Uses only packages in a TeX Live "basic" install plus fontspec (compile with lualatex).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{chestnutref}[2026/11/26 Chestnut quick reference]
+
+\RequirePackage[letterpaper,margin=0.5in,top=0.62in,bottom=0.55in,headsep=8pt,footskip=16pt]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage[table]{xcolor}
+\RequirePackage{multicol,array,tabularx,booktabs,colortbl,amsmath,amssymb,microtype,etoolbox}
+\RequirePackage{fancyhdr}
+\RequirePackage{tikz}
+\RequirePackage[hidelinks]{hyperref}
+
+% ---------- Fonts ----------
+\setmainfont{Charter}
+\newfontfamily\headfont{Avenir Next Condensed}[UprightFont=* Demi Bold, BoldFont=* Bold, ItalicFont=* Demi Bold Italic]
+\newfontfamily\labelfont{Avenir Next Condensed}[UprightFont=* Medium, BoldFont=* Demi Bold]
+\setmonofont{Menlo}[Scale=0.86]
+\AtBeginDocument{\fontsize{8.4}{10.1}\selectfont\raggedcolumns}
+
+% ---------- Colours (project palette; the level colour is set per sheet) ----------
+\definecolor{ink}{HTML}{1E2A23}
+\definecolor{inksoft}{HTML}{4A574E}
+\definecolor{paperline}{HTML}{C9D0C4}
+\definecolor{tint}{HTML}{EEF1EA}
+\definecolor{lvl1}{HTML}{5F7D1C}  % beginner: burr green
+\definecolor{lvl2}{HTML}{2F6FA8}  % intermediate: slate blue
+\definecolor{lvl3}{HTML}{8A3A17}  % advanced: chestnut
+\definecolor{lvl4}{HTML}{1E2A23}  % professional: spruce
+\colorlet{accent}{lvl1}
+\color{ink}
+
+% ---------- Sheet metadata ----------
+% \sheet{level number}{level name}{subtitle}
+\newcommand{\sheetlevel}{1}\newcommand{\sheetname}{}\newcommand{\sheetsubtitle}{}
+\newcommand{\sheet}[3]{%
+  \renewcommand{\sheetlevel}{#1}\renewcommand{\sheetname}{#2}\renewcommand{\sheetsubtitle}{#3}%
+  \colorlet{accent}{lvl#1}}
+
+% Level marker: four squares, filled up to this level (each sheet builds on the last).
+\newcommand{\levelmarker}{%
+  \begin{tikzpicture}[baseline=-0.6ex]
+    \foreach \i in {1,...,4}{%
+      \ifnum\i>\sheetlevel\relax
+        \draw[paperline,line width=0.6pt] (\i*0.30,0) rectangle ++(0.22,0.22);
+      \else
+        \fill[lvl\i] (\i*0.30,0) rectangle ++(0.22,0.22);
+      \fi}
+  \end{tikzpicture}}
+
+% ---------- Header / footer ----------
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\labelfont\color{inksoft}American Chestnut Project \textbullet\ Genomics quick reference}
+\fancyhead[R]{\labelfont\color{inksoft}Level \sheetlevel\ of 4: \textcolor{accent}{\sheetname}\quad\levelmarker}
+\fancyfoot[L]{\labelfont\footnotesize\color{inksoft}Source: docs/reference/sheets \textbullet\ rebuild with \texttt{make refs} \textbullet\ built \today}
+\fancyfoot[R]{\labelfont\footnotesize\color{inksoft}\thepage}
+
+% ---------- Title block ----------
+\newcommand{\maketitleblock}{%
+  \noindent{\headfont\fontsize{24}{26}\selectfont\color{accent}\sheetname}\hfill
+  {\labelfont\fontsize{10}{12}\selectfont\color{inksoft}\sheetsubtitle}\par
+  \vspace{2pt}{\color{accent}\rule{\linewidth}{1.4pt}}\par\vspace{4pt}}
+
+% ---------- Section headings (no titlesec in basic TeX Live) ----------
+\setcounter{secnumdepth}{0}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-7pt plus -2pt}{2.5pt}%
+  {\headfont\fontsize{11.5}{13}\selectfont\color{accent}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-5pt plus -1pt}{1.5pt}%
+  {\headfont\fontsize{9.2}{11}\selectfont\color{ink}}}
+\makeatother
+
+% ---------- Compact lists (no enumitem) ----------
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.2pt}
+\setlength{\columnsep}{14pt}\setlength{\columnseprule}{0.3pt}\renewcommand{\columnseprulecolor}{\color{paperline}}
+\newcommand{\compactlist}{\setlength{\itemsep}{0.6pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1.5pt}%
+  \setlength{\partopsep}{0pt}\setlength{\leftmargin}{1.05em}\setlength{\labelsep}{0.35em}}
+\renewenvironment{itemize}{\begin{list}{\textcolor{accent}{\textbullet}}{\compactlist}}{\end{list}}
+\newcounter{cenum}
+\renewenvironment{enumerate}{\begin{list}{\labelfont\textcolor{accent}{\arabic{cenum}.}}{\usecounter{cenum}\compactlist\setlength{\leftmargin}{1.2em}}}{\end{list}}
+
+% ---------- Boxes ----------
+% \begin{keybox}{Title} ... \end{keybox}: tinted box, fits within a column, does not break.
+\newsavebox{\kbox}
+\newenvironment{keybox}[1]{%
+  \par\vspace{3pt}\noindent\begin{lrbox}{\kbox}\begin{minipage}{\dimexpr\linewidth-10pt}%
+  {\labelfont\bfseries\color{accent}#1}\par\vspace{1pt}}%
+  {\end{minipage}\end{lrbox}%
+  \fcolorbox{accent!35}{tint}{\usebox{\kbox}}\par\vspace{3pt}}
+% Project pointer: where this shows up in our repo.
+\newenvironment{inproject}{\begin{keybox}{In our project}}{\end{keybox}}
+\newenvironment{watchout}{\begin{keybox}{Watch out}}{\end{keybox}}
+
+% ---------- Tables ----------
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.2pt}
+\newcommand{\hd}[1]{{\labelfont\bfseries #1}}
+% \begin{reftable}{colspec} header \\ \midrule rows \end{reftable}
+\newenvironment{reftable}[1]{\par\vspace{2pt}\noindent\rowcolors{2}{tint}{white}%
+  \tabularx{\linewidth}{#1}\toprule}{\bottomrule\endtabularx\par\vspace{3pt}}
+
+% ---------- Inline helpers ----------
+\newcommand{\term}[1]{\textbf{#1}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\spp}[1]{\emph{#1}}  % species names
+\newcommand{\eg}{e.g.\ }\newcommand{\ie}{i.e.\ }
+
+% ---------- Code ----------
+\RequirePackage{fancyvrb,upquote}
+\DefineVerbatimEnvironment{code}{Verbatim}{fontsize=\fontsize{7.2}{8.5}\selectfont,
+  frame=leftline,framerule=1.2pt,rulecolor=\color{accent},framesep=5pt,xleftmargin=1pt}

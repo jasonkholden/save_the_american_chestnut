@@ -1,0 +1,188 @@
+\documentclass[10pt]{article}
+\usepackage{chestnutref}
+\input{numbers}
+\sheet{1}{Beginner}{The language of DNA, genes and inheritance}
+\begin{document}
+\maketitleblock
+\begin{multicols}{2}
+
+\section{The big picture}
+Every living cell carries instructions written in \term{DNA}. A \term{gene} is a stretch of DNA
+that the cell copies into \term{RNA}, which is usually translated into a \term{protein}. Proteins
+do the work: enzymes, receptors, cell walls, defences. This one-way flow is the
+\term{central dogma}:
+\par\vspace{2pt}\centerline{\labelfont DNA \;$\xrightarrow{\text{\labelfont\small transcription}}$\; RNA \;$\xrightarrow{\text{\labelfont\small translation}}$\; protein}\vspace{2pt}
+Restoring the American chestnut is, at bottom, a problem of moving the right DNA (the genes that
+let a tree survive blight) into trees that are otherwise American.
+
+\section{DNA in four letters}
+\begin{itemize}
+\item DNA is a chain of \term{nucleotides}, each carrying one \term{base}:
+  \textbf{A} (adenine), \textbf{T} (thymine), \textbf{G} (guanine), \textbf{C} (cytosine).
+\item Two strands wind into a \term{double helix}. Bases pair across the strands: \textbf{A--T}
+  and \textbf{G--C}. One strand predicts the other (its \term{reverse complement}):
+  \texttt{5'-ATGCC-3'} pairs with \texttt{3'-TACGG-5'}.
+\item Strands have a direction, written 5$'\!\to\!$3$'$. Sequences are always read 5$'\!\to\!$3$'$.
+\item RNA uses \textbf{U} (uracil) in place of T and is usually single-stranded.
+\end{itemize}
+
+\section{Sizes and units}
+\begin{reftable}{lL}
+\hd{Unit} & \hd{Meaning and chestnut scale} \\ \midrule
+bp & base pair: one rung of the ladder \\
+kb & 1,000 bp: a typical gene is a few kb \\
+Mb & 1,000,000 bp: a chestnut chromosome is 40--90\,Mb \\
+Gb & 1,000,000,000 bp: the human genome is about 3.1\,Gb \\
+cM & centimorgan: a 1\% chance of crossover between two points per generation \\
+\end{reftable}
+The American chestnut genome is about \numEllisMb\,Mb, split into \textbf{12 chromosomes}, with
+about \numEllisGenes\ protein-coding genes in the reference annotation.
+
+\section{Chromosomes and ploidy}
+\begin{itemize}
+\item A \term{chromosome} is one long DNA molecule. Chestnut cells hold two copies of each of the
+  12 chromosomes, one from each parent: they are \term{diploid}, written $2n = 24$.
+\item The full set of DNA is the \term{genome}. Plant cells also carry small separate genomes
+  in \term{chloroplasts} (about 160\,kb in chestnut) and \term{mitochondria}. In most flowering
+  plants these come only from the mother.
+\item The two copies of a chromosome are \term{homologs}. Pollen and egg cells
+  (\term{gametes}) carry just one copy, made by a special cell division called \term{meiosis}.
+\end{itemize}
+
+\section{Genes: from code to protein}
+\begin{itemize}
+\item A gene has a \term{promoter} (the on/off switch), \term{exons} (kept in the RNA) and
+  \term{introns} (cut out). The protein-coding part is the \term{CDS}.
+\item The code is read in \term{codons} of three bases. 64 codons encode 20 amino acids plus
+  start (\texttt{ATG}) and stop (\texttt{TAA}, \texttt{TAG}, \texttt{TGA}) signals.
+\item \term{Gene expression} is how much RNA a gene makes. Genes switch on and off: when a fungus
+  attacks, defence genes are \term{up-regulated}.
+\end{itemize}
+
+\section{Variation: what makes trees differ}
+\begin{reftable}{lL}
+\hd{Term} & \hd{Meaning} \\ \midrule
+Allele & One version of a gene or DNA position \\
+Genotype & The alleles a tree carries (\eg AA, AG, GG) \\
+Phenotype & What you can observe or measure (height, canker size) \\
+Homozygous & Two identical alleles (AA) \\
+Heterozygous & Two different alleles (AG) \\
+SNP & Single-nucleotide polymorphism: one base differs (``snip'') \\
+Indel & A short insertion or deletion \\
+Structural variant & A large change: deletion, duplication, inversion \\
+\end{reftable}
+\term{Dominant} alleles show their effect with one copy; \term{recessive} alleles need two.
+Most traits we care about are not one-gene switches: they are \term{polygenic}, built from many
+genes of small effect, plus \term{environment}. A useful shorthand:
+\textbf{phenotype = genetics + environment}.
+
+\section{How DNA is inherited}
+\begin{enumerate}
+\item Each parent passes on \textbf{one} of its two copies of each chromosome.
+\item During meiosis, homologs swap segments: \term{crossing over} or \term{recombination}.
+  A chestnut chromosome typically sees one or two crossovers per generation.
+\item So a child inherits \textbf{chunks} of each grandparent's DNA, not a perfect half.
+  Positions close together on a chromosome tend to travel together (they are \term{linked}).
+\end{enumerate}
+\begin{keybox}{Punnett square: two heterozygous parents (Aa $\times$ Aa)}
+\centering
+\begin{tabular}{c|cc}
+ & A & a \\ \hline
+A & AA & Aa \\
+a & Aa & aa \\
+\end{tabular}\quad
+\begin{minipage}{0.5\linewidth}\small Expected offspring: \textbf{1/4 AA, 1/2 Aa, 1/4 aa}. With one
+dominant allele, 3/4 show the dominant phenotype.\end{minipage}
+\end{keybox}
+
+\section{The players}
+\begin{reftable}{>{\itshape}lL}
+\hd{\upshape Species} & \hd{Role} \\ \midrule
+Castanea dentata & American chestnut: the tree we want to restore \\
+C.\ mollissima & Chinese chestnut: blight-resistant donor (\eg `Mahogany', `Nanking') \\
+C.\ sativa & European chestnut: susceptible; well-annotated genome \\
+C.\ crenata & Japanese chestnut: resistant, also used in breeding \\
+C.\ pumila & Chinkapin: small North American relative \\
+Cryphonectria parasitica & The chestnut blight fungus (arrived about 1904) \\
+Phytophthora cinnamomi & Root rot pathogen: a second threat in the South \\
+\end{reftable}
+Chestnuts belong to the beech and oak family, \spp{Fagaceae}. Scientific names are written in
+italics: genus capitalised, species lower case (\spp{Castanea dentata}, shortened to
+\spp{C.\ dentata}). Chestnuts are largely \term{self-incompatible}, so a tree needs pollen from
+another tree to set nuts.
+
+\section{Disease words}
+\begin{itemize}
+\item \term{Pathogen}: an organism that causes disease. \term{Canker}: a dead patch of bark where
+  the fungus grows. A canker that circles a stem (\term{girdles} it) kills everything above it.
+\item \term{Susceptible}: gets the disease badly. \term{Resistant}: limits the pathogen.
+  \term{Tolerant}: survives infection without stopping the pathogen.
+\item \term{Inoculation}: deliberately infecting a tree to measure its response.
+\item \term{Hypovirulence}: fungal strains weakened by a virus, used as biocontrol.
+\end{itemize}
+
+\section{Hybrids and backcrosses}
+Breeders cross American $\times$ Chinese to get resistance, then cross back to American trees to
+recover American traits. Each \term{backcross} halves the remaining Chinese share on average.
+\begin{reftable}{lLr}
+\hd{Generation} & \hd{Made by} & \hd{Expected \% American} \\ \midrule
+F1 & American $\times$ Chinese & 50 \\
+BC1 & F1 $\times$ American & 75 \\
+BC2 & BC1 $\times$ American & 87.5 \\
+BC3 & BC2 $\times$ American & 93.75 \\
+BC3F2 & BC3 $\times$ BC3 & 93.75 \\
+BC3F3 & BC3F2 $\times$ BC3F2 & 93.75 \\
+\end{reftable}
+These are averages. Because DNA moves in chunks, siblings scatter around them, and selecting for
+resistance tends to keep extra Chinese DNA.
+
+\section{From tree to data}
+Research turns trees into two kinds of numbers:
+\begin{itemize}
+\item \term{Phenotyping}: measuring traits. For blight, trees are inoculated and scored for
+  canker size, whether cankers stay contained, whether the main stem survives, and sprouting.
+  Scores are combined into a \term{blight resistance index}.
+\item \term{Genotyping}: reading DNA at many positions. Machines called \term{sequencers} read
+  short fragments, which are lined up against a reference genome to find each tree's alleles.
+\item Linking the two shows which DNA goes with resistance, and lets breeders predict a
+  seedling's resistance from its DNA long before it is old enough to test.
+\end{itemize}
+
+\begin{keybox}{Common confusions}
+\begin{itemize}
+\item \textbf{Gene vs allele}: the gene is the slot; alleles are the versions that fill it.
+\item \textbf{Genome vs genotype}: the genome is all the DNA; a genotype is the alleles at one or
+  more positions.
+\item \textbf{Resistant vs tolerant}: resistance limits the fungus; tolerance survives it.
+\item \textbf{``94\% American''}: describes ancestry, not traits. A tree can be 94\% American
+  and still carry most of its resistance genes from the Chinese 6\%, or none of them.
+\item \textbf{Heritable vs fixed}: heritable traits still vary with environment.
+\end{itemize}
+\end{keybox}
+
+\begin{inproject}
+\begin{itemize}
+\item Read it on the site: \textbf{The tree} and \textbf{Genetics basics} tracks
+  (\file{content/intro}, \file{content/genetics-basic}).
+\item Try the \textbf{backcross simulator} in the hybrids chapter: it breeds 400 virtual trees per
+  generation on the real chestnut genetic map.
+\item Real data: the median hybrid scores \numBlightLow\ on blight resistance under 50\% American
+  ancestry and \numBlightHigh\ above 95\% (0 = American, 100 = Chinese average).
+\end{itemize}
+\end{inproject}
+
+\section{Words to know}
+\begin{reftable}{lL}
+\hd{Word} & \hd{Plain meaning} \\ \midrule
+Genome & All of an organism's DNA \\
+Locus & A position in the genome (plural \spp{loci}) \\
+Trait & A characteristic, such as blight resistance \\
+Heritable & Passed on through DNA, not just environment \\
+Ancestry & Share of a hybrid's DNA from each species \\
+Reference genome & A standard, fully assembled genome others are compared to \\
+Wild type & The normal, unmodified form \\
+Transgenic & Carrying a gene added from another species (\eg OxO) \\
+\end{reftable}
+
+\end{multicols}
+\end{document}

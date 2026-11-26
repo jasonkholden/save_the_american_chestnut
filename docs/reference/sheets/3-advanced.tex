@@ -1,0 +1,159 @@
+\documentclass[10pt]{article}
+\usepackage{chestnutref}
+\input{numbers}
+\sheet{3}{Advanced}{Analysis methods: populations, prediction, mapping and expression}
+\begin{document}
+\maketitleblock
+\begin{multicols}{2}
+
+\section{Population genetics}
+\begin{reftable}{lL}
+\hd{Quantity} & \hd{Definition and use} \\ \midrule
+Allele frequency $p$ & Share of copies carrying an allele; $q = 1 - p$ \\
+Hardy--Weinberg & Genotypes $p^2 : 2pq : q^2$ under random mating; departures flag
+  genotyping errors, inbreeding or structure \\
+Heterozygosity & $H_e = 1 - \sum_i p_i^2$ (expected); $H_o$ = observed share heterozygous \\
+$F_{ST}$ & $(H_T - H_S)/H_T$: differentiation between populations; 0 = none, 1 = fixed \\
+Linkage disequilibrium & $r^2$ between two loci; decays with distance and generations \\
+\end{reftable}
+\begin{itemize}
+\item \term{Population structure}: groups of related individuals. Seen with \term{PCA} on
+  standardised genotypes (centre by $2p$, scale by $\sqrt{2p(1-p)}$, Patterson 2006).
+  PC axes are unitless and their sign is arbitrary.
+\item \term{Ancestry}: global (share of the genome from each species) or \term{local} (which
+  species each chromosome segment came from; \eg AA / AC / CC calls from Ancestry\_HMM).
+\item \term{LD decay} sets mapping resolution. In the TACF breeding population, $r^2$ falls
+  below 0.2 at roughly 73\,kb, so a GWAS hit points to a region, not a single gene.
+\end{itemize}
+
+\section{Quantitative genetics}
+\begin{itemize}
+\item $P = G + E$; $G = A + D + I$ (additive, dominance, epistasis).
+\item \term{Broad-sense heritability} $H^2 = V_G/V_P$; \term{narrow-sense} $h^2 = V_A/V_P$.
+  Only the additive part passes predictably to offspring.
+\item \term{Breeding value}: a parent's genetic merit as judged by its offspring (twice the
+  expected deviation of its progeny from the mean).
+\item \term{Breeder's equation}: response $R = h^2 S$ ($S$ = selection differential).
+\item \term{Genetic gain per year}: $\Delta G = \dfrac{i\, r\, \sigma_A}{L}$ ($i$ selection
+  intensity, $r$ accuracy, $\sigma_A$ additive SD, $L$ generation interval). Genomic selection
+  raises $r$ for young trees and shortens $L$: the main reason it speeds up chestnut breeding.
+\end{itemize}
+
+\section{Mixed models and GBLUP}
+\[ \mathbf{y} = \mathbf{X}\boldsymbol\beta + \mathbf{Z}\mathbf{u} + \mathbf{e},\qquad
+   \mathbf{u}\sim N(0, \mathbf{K}\sigma^2_u),\;\; \mathbf{e}\sim N(0, \mathbf{I}\sigma^2_e) \]
+\begin{reftable}{lL}
+\hd{Model} & \hd{Relationship matrix $\mathbf{K}$} \\ \midrule
+Pedigree BLUP & $\mathbf{A}$ from recorded parents (expected sharing) \\
+GBLUP & $\mathbf{G}$ from markers (realised sharing) \\
+Single-step GBLUP & $\mathbf{H}$: blends $\mathbf{A}$ and $\mathbf{G}$, so ungenotyped relatives
+  contribute (used by Westbrook et al.\ 2026) \\
+\end{reftable}
+\begin{itemize}
+\item \term{VanRaden $\mathbf{G}$}: $\mathbf{G} = \mathbf{Z}\mathbf{Z}^\top / 2\sum p_j(1-p_j)$,
+  with $\mathbf{Z} = \mathbf{M} - 2\mathbf{p}$ (dosages centred by allele frequency).
+  Diagonal $\approx 1 + F$ (inbreeding).
+\item \term{REML} estimates $\sigma^2_u$ and $\sigma^2_e$; then genomic
+  $h^2 = \sigma^2_u / (\sigma^2_u + \sigma^2_e)$. Eigendecomposing $\mathbf{K}$ once makes
+  each likelihood evaluation cheap (EMMA trick).
+\item \term{BLUP}: $\hat{\mathbf{u}} = \mathbf{K}(\mathbf{K} + \delta \mathbf{I})^{-1}
+  (\mathbf{y} - \hat\mu)$, $\delta = \sigma^2_e/\sigma^2_u$. Predictions for unphenotyped trees use
+  their rows of $\mathbf{K}$.
+\item \term{Predictive ability} $= \text{cor}(\hat u, y)$ on held-out trees;
+  \term{accuracy} $\approx$ predictive ability $/ \sqrt{h^2}$.
+\end{itemize}
+\begin{watchout}
+Random cross-validation folds leave a test tree's siblings in the training set and flatter the
+model. Hold out \textbf{whole families} (or later generations) to estimate accuracy for new
+material.
+\end{watchout}
+
+\section{Finding the genes: QTL and GWAS}
+\begin{reftable}{lL}
+\hd{} & \hd{QTL mapping} \quad vs \quad \hd{GWAS} \\ \midrule
+Population & One cross (F2, BC1 family) \quad / \quad many unrelated or mixed trees \\
+Signal & Co-inheritance within a family \quad / \quad population-wide LD \\
+Resolution & Coarse (Mb intervals) \quad / \quad finer (tens to hundreds of kb) \\
+Power & Good for alleles rare in the population \quad / \quad needs common alleles \\
+\end{reftable}
+\begin{itemize}
+\item \term{LOD} $= \log_{10}$ (likelihood with QTL / without). LOD 3 is a classic threshold;
+  modern work uses permutation thresholds.
+\item \term{PVE}: percent of phenotypic variance explained by a QTL.
+\item \term{GWAS model}: $y = \mathbf{X}\beta + x_j b_j + u + e$, with $u$ from a kinship
+  matrix to control relatedness and structure (otherwise you find ancestry, not genes).
+\item \term{Significance}: Bonferroni $0.05/m$ (93k SNPs $\Rightarrow p < 5.4\times10^{-7}$)
+  or FDR. Check the QQ plot and genomic inflation $\lambda$ (should be near 1).
+\item \term{Beavis effect}: effects of QTL found in small samples are overestimated.
+\item \term{Genetic map}: positions in cM. Haldane: recombination fraction
+  $r = \tfrac12(1 - e^{-2d})$ for distance $d$ in Morgans. The chestnut map is about
+  1,150--1,670\,cM depending on the parent.
+\end{itemize}
+
+\section{Differential expression}
+\begin{itemize}
+\item Counts are modelled as \term{negative binomial}: mean $\mu_{ij} = s_j q_{ij}$ (size
+  factor $\times$ expression), variance $\mu + \alpha\mu^2$ (dispersion $\alpha$, shrunk across
+  genes).
+\item \term{Size factors} by median of ratios; \term{Wald test} on each coefficient;
+  \term{log$_2$ fold change} (LFC 1 = 2$\times$).
+\item \term{Design formula} says what to adjust for: \texttt{\textasciitilde\ genotype +
+  treatment}. Ask ``do species respond differently?'' with an \term{interaction}:
+  \texttt{\textasciitilde\ species + treatment + species:treatment}.
+\item \term{Controls matter}: inoculated vs \textbf{wounded} (not untouched) isolates the
+  response to the fungus from the response to the wound.
+\item \term{Multiple testing}: Benjamini--Hochberg adjusted $p$ (\term{padj}) controls the
+  false discovery rate (FDR); padj $<$ 0.05 means about 5\% of calls are expected false.
+\end{itemize}
+
+\section{Comparative genomics and gene families}
+\begin{reftable}{lL}
+\hd{Term} & \hd{Meaning} \\ \midrule
+Ortholog & Same gene in two species, split by speciation \\
+Paralog & Copies within a genome, split by duplication \\
+Orthogroup & All descendants of one ancestral gene (OrthoFinder) \\
+Synteny & Conserved gene order between genomes (GENESPACE) \\
+Tandem array & Neighbouring duplicated genes; common in resistance genes \\
+Pan-genome & All genes across a set of genomes, not just one reference \\
+\end{reftable}
+\subsection{Plant immunity in one paragraph}
+\term{PRRs} (pattern recognition receptors, often receptor-like kinases) detect general
+microbial signals (\term{PTI}). \term{NLRs} (nucleotide-binding, leucine-rich repeat proteins)
+detect specific pathogen effectors (\term{ETI}). NLRs come as \term{TNLs} (TIR domain; RefSeq
+names like ``TMV resistance protein N-like'') and \term{CNLs} (coiled-coil; ``RPM1-like'',
+``RPP13-like'', ``RGA''). Oxalate oxidase (the OxO transgene) converts the fungus's oxalic acid
+into CO$_2$ and H$_2$O$_2$.
+
+\subsection{Naming genes by similarity}
+Align proteins to a well-annotated relative (DIAMOND, BLAST) and transfer the best hit's name
+only when identity and coverage are high (we use $\ge$70\% of both proteins). Similar sequence
+suggests, but does not prove, the same function.
+
+\section{Statistical traps}
+\begin{itemize}
+\item \term{Confounding}: resistant trees keep their main stems and grow taller, so height and
+  resistance correlate without a shared gene.
+\item \term{Selection bias}: trees chosen for resistance retain extra Chinese DNA.
+\item \term{Power}: three samples from one tree cannot be compared fairly with twelve from two.
+\item \term{Pseudo-replication}: two stems of one tree are not two trees.
+\item \term{Circularity}: SNPs selected for climate association will separate climates in a PCA.
+\item \term{Joins}: always count matched rows; a silent 0-row join produced a false ``all four
+  comparisons agree'' in our own work before we caught it.
+\end{itemize}
+
+\begin{inproject}
+\begin{reftable}{lL}
+\hd{Analysis} & \hd{Method and headline} \\ \midrule
+\file{climate-snps} & PCA; PC1 tracks latitude \\
+\file{resistance-tradeoff} & Breeding values vs ancestry; median \numBlightLow\ $\to$
+  \numBlightHigh \\
+\file{blight-response} & PyDESeq2; \numDegDen\ vs \numDegMol\ genes at 3 days (American vs
+  Chinese); r = \numDeLo--\numDeHi\ with authors \\
+\file{genomic-prediction} & GBLUP; $h^2$ = \numHtwo; CV r = \numCVrandom\ (random), \numCVfamily\
+  (families); r = \numRauthors\ with published \\
+\end{reftable}
+Code: \file{analysis/chestnut_analysis/}; each page on the site has a ``Run it yourself'' section.
+\end{inproject}
+
+\end{multicols}
+\end{document}

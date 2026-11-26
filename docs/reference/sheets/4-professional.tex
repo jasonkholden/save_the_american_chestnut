@@ -1,0 +1,151 @@
+\documentclass[10pt]{article}
+\usepackage{chestnutref}
+\input{numbers}
+\sheet{4}{Professional}{Doing research that holds up, scales, and gets used}
+\begin{document}
+\maketitleblock
+\begin{multicols}{2}
+
+\section{The research loop}
+\begin{enumerate}
+\item \textbf{Question}: one sentence a breeder or reader would care about.
+\item \textbf{Data}: find it, read its README and methods, record accession, version, licence.
+\item \textbf{Plan}: model, covariates, controls, how you will know you are wrong.
+\item \textbf{Analyse} in code, never by hand. Cache inputs; keep raw data read-only.
+\item \textbf{Validate}: reproduce a published number first; held-out tests; sanity plots.
+\item \textbf{Write up}: effect sizes with $n$ and uncertainty; caveats next to the claim.
+\item \textbf{Publish} code, results and how to rerun them.
+\end{enumerate}
+
+\section{Reproducibility checklist}
+\begin{itemize}
+\item Every figure comes from a script; every script runs from one command.
+\item Pin dependencies; after any upgrade, \textbf{rerun everything and diff the results}.
+\item Record seeds, thresholds and software versions with the output.
+\item Raw data is immutable and cached; derived data can be deleted and rebuilt.
+\item Tests cover parsing, joins and edge cases with small synthetic inputs, including a planted
+  effect the method must recover.
+\item Count rows at every join and fail loudly on empty or partial matches.
+\item Commit small, working units with messages that say why.
+\end{itemize}
+
+\section{Data rights and norms}
+\begin{reftable}{lL}
+\hd{Terms} & \hd{What you may do} \\ \midrule
+CC0 & Anything; citing the dataset is still expected (Dryad default) \\
+CC-BY 4.0 & Anything, with attribution (most Zenodo and open articles) \\
+CC-BY-NC-ND & No commercial use, no modified versions \\
+NCBI / INSDC & Public records; no access restrictions on submitted data \\
+JGI ``restricted'' & A reserved-analysis period: contact the producers before publishing
+  genome-wide analyses; read the release-policy file \\
+\end{reftable}
+Community norms for pre-publication data (Fort Lauderdale 2003, Toronto 2009): use is
+welcome, but don't scoop the producers' main analysis. Cite datasets by DOI as well as the paper.
+
+\section{Study design}
+\begin{itemize}
+\item \term{Replication}: biological replicates (trees) beat technical replicates (stems,
+  lanes). Plan for at least 3, preferably 6+, per group.
+\item \term{Controls}: wound-only for inoculation; wild-type siblings for transgenic trees;
+  pure-species checks in breeding trials.
+\item \term{Blocking and randomisation}: field position, planting year and site create
+  environmental gradients; randomise within blocks.
+\item \term{Batch effects}: sequencing run, lane, library prep date; record them and model them.
+\item \term{Covariates}: age, site, climate and soil all shift blight scores; the Westbrook
+  index adjusts for them before genetic analysis.
+\item \term{Validation set}: decide before looking at results; hold out families or later
+  generations for prediction.
+\end{itemize}
+
+\section{Reading a paper critically}
+\begin{itemize}
+\item Do the supplementary tables match the text? (We found counts that differ between the main
+  text and methods of a 2026 paper; report ranges, don't pick one silently.)
+\item How many \textbf{independent} units per group? Effect sizes, not just $p$-values?
+\item Was the method chosen before the data were seen? Were many tests run?
+\item Preprint vs published version: numbers can change.
+\item Is the code and data available? Can you reproduce one headline number?
+\item Who funded it, and who benefits from the conclusion?
+\end{itemize}
+
+\section{Scaling up}
+\begin{reftable}{lL}
+\hd{Need} & \hd{Standard tools} \\ \midrule
+Workflow engine & Snakemake, Nextflow (nf-core: \file{sarek} variant calling, \file{rnaseq}) \\
+Software environments & bioconda, Docker or Apptainer containers \\
+Cloud & AWS S3 (storage), EC2 spot or AWS Batch (compute) \\
+Public reads in the cloud & NCBI SRA is mirrored on AWS Open Data; compute in the same region to
+  avoid transfer costs \\
+\end{reftable}
+\begin{reftable}{lL}
+\hd{Dataset} & \hd{Scale (rough)} \\ \midrule
+TACF GBS reads (PRJNA507748) & 3,277 runs, about 1.6\,TB \\
+Wild WGS (PRJNA804196) & 386 runs, about 1.8\,TB \\
+Backcross WGS (PRJNA1070245) & 371 runs, about 1.1\,TB \\
+One 30$\times$ chestnut genome & about 21\,Gb of reads to align and call \\
+\end{reftable}
+\begin{watchout}
+Estimate cost before launching: storage per month, compute hours, data transfer out. In this
+project every AWS operation is confirmed with the owner first.
+\end{watchout}
+
+\section{The restoration landscape}
+\begin{reftable}{lL}
+\hd{Group} & \hd{Role} \\ \midrule
+The American Chestnut Foundation & Breeding program (Meadowview, Virginia), state chapters,
+  backcross then recurrent genomic selection \\
+SUNY ESF & Transgenic OxO trees (Darling 58, then Darling 54) \\
+HudsonAlpha, JGI & Reference genomes and annotation \\
+Virginia Tech & Population and landscape genomics, seed zones \\
+Clemson and others & \spp{Phytophthora} root rot resistance \\
+USDA Forest Service & Field trials, forest restoration research \\
+\end{reftable}
+
+\subsection{Regulation of engineered trees (US)}
+The Coordinated Framework splits review: \textbf{USDA APHIS} (plant pest risk; 7 CFR part 340),
+\textbf{EPA} (plant-incorporated protectants under FIFRA), \textbf{FDA} (voluntary food safety
+consultation, since the nuts are food). APHIS determined on 28 August 2026 that Darling 54 is no
+longer regulated; SUNY ESF reports EPA review is still pending.
+
+\section{Key papers to know}
+\begin{reftable}{lL}
+\hd{Paper} & \hd{Why it matters} \\ \midrule
+Anagnostakis 1987, \spp{Mycologia} & Classic history of the blight \\
+Kubisiak et al.\ 1997, \spp{Phytopathology} & First blight-resistance QTL (Cbr1--3) \\
+Steiner et al.\ 2017, \spp{New Forests} & TACF backcross program results \\
+Westbrook et al.\ 2020, \spp{Evol.\ Appl.} & Genomic selection; BC3F2 resistance lower than hoped \\
+Sandercock et al.\ 2022, \spp{Mol.\ Ecol.} & Range-wide wild genomics \\
+Sandercock et al.\ 2024, \spp{PNAS} & Climate adaptation and seed zones \\
+Crouch et al.\ 2020, \spp{Phytopathology} & Blight fungus genome \\
+Westbrook et al.\ 2026, \spp{Science} & Reference genomes, resistance architecture, OxO, GS \\
+\end{reftable}
+
+\section{Communicating results}
+\begin{reftable}{lL}
+\hd{Evidence} & \hd{Wording} \\ \midrule
+Direct test, replicated & ``shows'', ``reduces by X\% (n = \ldots)'' \\
+Consistent but indirect & ``is consistent with'', ``suggests'' \\
+Plausible explanation & ``a likely reason is'', labelled as a hypothesis \\
+Metadata, not biology & ``annotated with'', ``in this assembly'' \\
+\end{reftable}
+\begin{itemize}
+\item Put the caveat in the same sentence as the claim it limits.
+\item Report what you checked, how many, and what failed, as plainly as what worked.
+\item Never round away disagreement: give both numbers and say why they differ.
+\end{itemize}
+
+\begin{inproject}
+\begin{reftable}{lL}
+\hd{Where} & \hd{What} \\ \midrule
+\file{data/raw/} & Downloads, cached, never edited (gitignored) \\
+\file{data/derived/} & Rebuildable intermediates (gitignored) \\
+\file{analysis/chestnut_analysis/} & One module per analysis; \file{make analyses} \\
+\file{analysis/results/*.json} & Results with a \file{reproduce} block; served to the site \\
+\file{tasks/} & \file{todo.md}, \file{backlog.md}, \file{lessons.md} \\
+\file{docs/reference/} & These sheets; \file{make refs} \\
+\end{reftable}
+Tests: \file{make test}. Every analysis page links to its code and says how to rerun it.
+\end{inproject}
+
+\end{multicols}
+\end{document}
